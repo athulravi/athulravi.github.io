@@ -205,18 +205,27 @@
 }
 
 /* =========================================================
-   Hero (temporary, until Stage 3 adds the desk objects)
+   Desk hero: copy in the middle, objects lying around it
    ========================================================= */
-.hero {
-  min-height: 100vh;
-  min-height: 100svh;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  text-align: center;
-  padding: 140px var(--gutter) 80px;
+.desk {
+  position: relative;
+  height: max(100vh, 860px);
+  height: max(100svh, 860px);
+  overflow: hidden;
 }
+
+.hero-copy {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -46%);
+  width: min(980px, 80vw);
+  z-index: 5;
+  text-align: center;
+  pointer-events: none; /* objects under the text stay draggable */
+}
+
+.hero-copy a { pointer-events: auto; }
 
 .kicker {
   display: inline-flex;
@@ -246,7 +255,6 @@
 }
 
 .hero-title {
-  max-width: 980px;
   margin: 0;
   font-size: clamp(3.5rem, 7.6vw, 7.75rem); /* 56px minimum: tracking stays at -0.05em */
   line-height: 0.92;
@@ -283,6 +291,335 @@
   stroke-linecap: round;
 }
 
+.lede {
+  max-width: 520px;
+  margin: 30px auto 0;
+  font-size: 17px;
+  color: var(--ink-2);
+}
+
+.lede b {
+  color: var(--ink);
+  font-weight: 500;
+}
+
+.ctas {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 28px;
+}
+
+/* ---------- Desk objects (decorative) ---------- */
+.obj {
+  position: absolute;
+  z-index: 4;
+  cursor: grab;
+  user-select: none;
+  -webkit-user-select: none;
+  transition: left 0.9s var(--ease), top 0.9s var(--ease), rotate 0.9s var(--ease), box-shadow 0.3s;
+}
+
+.obj.dragging {
+  cursor: grabbing;
+  transition: none;
+  z-index: 30;
+  filter: drop-shadow(0 24px 24px rgba(16, 26, 51, 0.18));
+}
+
+.win {
+  width: 300px;
+  background: var(--paper);
+  border-radius: 12px;
+  box-shadow: var(--shadow);
+  overflow: hidden;
+}
+
+.win.o-rise { width: 270px; }
+
+.win .bar {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 10px;
+  font: 500 11.5px/1 var(--font-body);
+  color: var(--ink-2);
+  border-bottom: 1px solid var(--hair);
+}
+
+.win .bar i {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #FF6159;
+}
+
+.win .bar i:nth-child(2) { background: #FFBD2E; }
+.win .bar i:nth-child(3) { background: #28C941; }
+.win .bar span { margin-left: 8px; flex: 1; }
+
+.win img,
+.o-card img,
+.o-polaroid img {
+  display: block;
+  width: 100%;
+  height: auto;
+  pointer-events: none;
+  -webkit-user-drag: none;
+}
+
+.o-polaroid {
+  width: 170px;
+  margin: 0;
+  padding: 10px 10px 38px;
+  background: #fff;
+  border-radius: 3px;
+  box-shadow: var(--shadow);
+}
+
+.o-polaroid img {
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  object-position: 50% 20%;
+  filter: saturate(0.95) contrast(1.02);
+}
+
+.o-polaroid figcaption {
+  position: absolute;
+  bottom: 8px;
+  left: 0;
+  right: 0;
+  text-align: center;
+  font: 400 20px/1 var(--font-hand);
+  color: var(--ink-2);
+}
+
+.tape {
+  position: absolute;
+  top: -10px;
+  left: 50%;
+  width: 74px;
+  height: 22px;
+  margin-left: -37px;
+  background: rgba(36, 80, 240, 0.20);
+  transform: rotate(-3deg);
+  backdrop-filter: blur(1px);
+}
+
+.o-sticky {
+  width: 190px;
+  height: 180px;
+  padding: 20px 18px;
+  background: var(--sun);
+  border-radius: 2px;
+  box-shadow: 0 1px 1px rgba(16, 26, 51, 0.06), 0 18px 30px -20px rgba(16, 26, 51, 0.4);
+  font: 600 30px/1.05 var(--font-hand);
+  color: #3A2F05;
+}
+
+.o-sticky small {
+  display: block;
+  margin-top: 18px;
+  font: 600 10.5px/1 var(--font-body);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: rgba(58, 47, 5, 0.55);
+}
+
+.o-folders {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.folder {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  font: 500 12px/1 var(--font-body);
+  color: var(--ink-2);
+}
+
+.folder .f {
+  position: relative;
+  width: 64px;
+  height: 48px;
+  border-radius: 6px;
+  background: var(--blue);
+  box-shadow: inset 0 -14px 0 rgba(255, 255, 255, 0.12), 0 10px 16px -10px rgba(36, 80, 240, 0.6);
+}
+
+.folder .f::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: -7px;
+  width: 26px;
+  height: 10px;
+  background: var(--blue-deep);
+  border-radius: 4px 4px 0 0;
+}
+
+.folder .f::after {
+  content: "";
+  position: absolute;
+  left: 8px;
+  right: 8px;
+  top: -3px;
+  height: 12px;
+  background: #fff;
+  border-radius: 2px;
+  transform: rotate(-2deg);
+}
+
+.folder em {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-style: normal;
+}
+
+.folder em::before {
+  content: "";
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--ink);
+}
+
+.o-stamp {
+  background: var(--blue);
+  color: #fff;
+  font: 400 22px/1 var(--font-display);
+  padding: 14px 18px;
+  border-radius: 10px;
+  letter-spacing: 0.08em;
+  box-shadow: 0 14px 24px -14px rgba(36, 80, 240, 0.8);
+}
+
+.o-stamp small {
+  display: block;
+  margin-bottom: 8px;
+  font: 600 10px/1 var(--font-body);
+  letter-spacing: 0.16em;
+  opacity: 0.8;
+}
+
+.o-card {
+  width: 230px;
+  padding: 14px;
+  background: var(--paper);
+  border-radius: 12px;
+  box-shadow: var(--shadow);
+}
+
+.o-card img { border-radius: 6px; }
+
+.o-card p {
+  display: flex;
+  justify-content: space-between;
+  margin: 10px 0 0;
+  font: 500 12.5px/1.3 var(--font-body);
+}
+
+.o-card p span { color: var(--ink-2); }
+
+/* The wandering "Athul" cursor tag */
+.cursor {
+  position: absolute;
+  z-index: 6;
+  display: flex;
+  align-items: flex-start;
+  gap: 2px;
+  pointer-events: none;
+}
+
+.cursor svg { width: 18px; }
+
+.cursor span {
+  margin-top: 14px;
+  padding: 5px 8px;
+  background: var(--blue);
+  color: #fff;
+  border-radius: 6px;
+  font: 600 12px/1 var(--font-body);
+}
+
+.hint {
+  position: absolute;
+  left: 56px;
+  bottom: 44px;
+  z-index: 7;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font: 400 21px/1.1 var(--font-hand);
+  color: var(--ink-2);
+  pointer-events: none;
+}
+
+/* Grid + tidy buttons (real buttons: keyboard reachable) */
+.desk-ui {
+  position: absolute;
+  right: 56px;
+  bottom: 40px;
+  z-index: 7;
+  display: flex;
+  gap: 10px;
+}
+
+.toggle {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 36px;
+  padding: 8px 14px 8px 8px;
+  background: var(--paper);
+  color: var(--ink);
+  border: 0;
+  border-radius: 999px;
+  box-shadow: 0 0 0 1px var(--hair), 0 8px 18px -12px rgba(16, 26, 51, 0.35);
+  font: 500 13px/1 var(--font-body);
+  cursor: pointer;
+}
+
+.toggle .sw {
+  position: relative;
+  width: 30px;
+  height: 18px;
+  border-radius: 9px;
+  background: var(--blue);
+  transition: background 0.3s;
+}
+
+.toggle .sw::after {
+  content: "";
+  position: absolute;
+  top: 2px;
+  left: 14px;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: #fff;
+  transition: left 0.3s var(--ease);
+}
+
+.toggle[aria-pressed="false"] .sw { background: #C9CFDC; }
+.toggle[aria-pressed="false"] .sw::after { left: 2px; }
+
+.toggle.dark {
+  min-height: 40px;
+  padding: 10px 16px;
+  background: var(--ink);
+  color: #fff;
+}
+
+.toggle:hover { color: var(--blue); }
+.toggle.dark:hover { color: #fff; background: var(--blue); }
+
+/* Motion: on load only, and only when allowed. Reduced motion: everything just sits. */
 @media (prefers-reduced-motion: no-preference) {
   .hero-title .w {
     opacity: 0;
@@ -295,11 +632,76 @@
   .hero-title em path {
     stroke-dasharray: 420;
     stroke-dashoffset: 420;
-    animation: draw 1.1s 1.1s var(--ease) forwards;
+    animation: draw 1.1s 0.9s var(--ease) forwards;
   }
+
+  .lede,
+  .ctas {
+    opacity: 0;
+    animation: word-in 0.9s var(--ease) forwards;
+  }
+
+  .lede { animation-delay: 1s; }
+  .ctas { animation-delay: 1.15s; }
+
+  .obj {
+    opacity: 0;
+    animation: drop 0.9s var(--ease) forwards;
+    animation-delay: var(--d, 0s);
+  }
+
+  .cursor { animation: wander 9s ease-in-out infinite; }
 
   @keyframes word-in { to { opacity: 1; filter: blur(0); transform: none; } }
   @keyframes draw { to { stroke-dashoffset: 0; } }
+  @keyframes drop {
+    from { opacity: 0; translate: 0 -18px; }
+    to   { opacity: 1; translate: 0 0; }
+  }
+  @keyframes wander {
+    0%, 100% { transform: translate(0, 0); }
+    35%      { transform: translate(40px, -18px); }
+    70%      { transform: translate(-14px, 22px); }
+  }
+}
+
+/* Phone: headline first, then the polaroid with the sticky note overlapping.
+   Everything else on the desk, the cursor, hint and toggles are hidden. */
+@media (max-width: 47.5rem) {
+  .desk {
+    height: auto;
+    overflow: visible;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 120px 20px 40px;
+  }
+
+  .hero-copy {
+    position: static;
+    transform: none;
+    width: auto;
+    order: -1;
+    pointer-events: auto;
+  }
+
+  .desk-objects { display: contents; }
+  .desk .obj:not(.o-polaroid):not(.o-sticky),
+  .cursor,
+  .hint,
+  .desk-ui { display: none; }
+
+  .obj {
+    position: relative !important;
+    left: auto !important;
+    top: auto !important;
+    cursor: auto;
+    opacity: 1;
+    animation: none;
+  }
+
+  .o-polaroid { margin: 40px auto 0; width: 200px; }
+  .o-sticky { margin: -30px 0 0 110px; width: 150px; height: 140px; font-size: 24px; }
 }
 
 /* =========================================================
@@ -310,6 +712,7 @@
 }
 
 .contact-card {
+  position: relative;
   background: var(--paper);
   border-radius: 18px;
   box-shadow: 0 0 0 1px var(--hair), var(--shadow);
@@ -425,4 +828,34 @@
 .skip-link:focus {
   transform: none;
   color: #fff;
+}
+
+/* Contact card: desk objects on the empty right half (decorative) */
+.contact-objs {
+  position: absolute;
+  top: 50%;
+  right: clamp(2rem, 7vw, 6rem);
+  width: 250px;
+  height: 300px;
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+
+.contact-objs .o-polaroid {
+  position: absolute;
+  top: 0;
+  right: 10px;
+  width: 170px;
+  rotate: 5deg;
+}
+
+.contact-objs .o-stamp {
+  position: absolute;
+  bottom: -6px;
+  left: -26px;
+  rotate: -8deg;
+}
+
+@media (max-width: 59.9375rem) {  /* under 960px the text needs the room */
+  .contact-objs { display: none; }
 }

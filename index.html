@@ -67,15 +67,65 @@
   <div class="side side-r" aria-hidden="true">Calicut · Remote · Worldwide</div>
 
   <main id="main">
-    <!-- Temporary hero (the desk objects arrive in Stage 3) -->
-    <section class="hero" aria-labelledby="hero-title">
-      <p class="kicker">Instructional designer <span class="est">est. 2019</span></p>
-      <h1 id="hero-title" class="hero-title">
-        <span class="w" style="--d:.05s">Training</span>
-        <span class="w" style="--d:.15s">people</span>
-        <span class="w" style="--d:.25s">actually</span>
-        <em><span class="w" style="--d:.35s">finish.</span><svg aria-hidden="true" focusable="false" viewBox="0 0 200 14" preserveAspectRatio="none"><path d="M3 9 C 40 3, 90 12, 130 6 S 185 5, 197 8"/></svg></em>
-      </h1>
+    <!-- Desk hero: decorative objects you can drag (aria-hidden), real copy in the middle -->
+    <section class="desk" id="desk" aria-labelledby="hero-title">
+      <div class="desk-objects" aria-hidden="true">
+        <figure class="obj o-polaroid" style="left:13%;top:17%;rotate:-6deg;--d:.15s" data-tidy="5%,15%">
+          <span class="tape"></span>
+          <img src="assets/photo.jpg" alt="" width="720" height="1280" decoding="async">
+          <figcaption>me, mid-storyboard</figcaption>
+        </figure>
+
+        <div class="obj o-folders" style="left:4.2%;top:55%;--d:.25s" data-tidy="4%,62%">
+          <div class="folder"><span class="f"></span><em>storyboards</em></div>
+          <div class="folder"><span class="f"></span><em>rise_modules</em></div>
+        </div>
+
+        <div class="obj win o-audit" style="left:72%;top:13%;rotate:3deg;--d:.3s" data-tidy="74%,14%">
+          <div class="bar"><i></i><i></i><i></i><span>engagement_audit.html</span>1/4</div>
+          <img src="assets/thumbs/engagement-audit.jpg" alt="" width="1200" height="675" decoding="async">
+        </div>
+
+        <div class="obj o-sticky" style="left:80%;top:52%;rotate:4deg;--d:.4s" data-tidy="83%,58%">Less clicking.<br>More learning.<small>note to self</small></div>
+
+        <div class="obj win o-rise" style="left:20%;top:70%;rotate:-2deg;--d:.45s" data-tidy="15%,74%">
+          <div class="bar"><i></i><i></i><i></i><span>dementia_care.rise</span>REC</div>
+          <img src="assets/thumbs/healthcare-rise.jpg" alt="" width="1200" height="520" loading="lazy" decoding="async">
+        </div>
+
+        <div class="obj o-card" style="left:60%;top:71%;rotate:2.5deg;--d:.5s" data-tidy="60%,74%">
+          <img src="assets/thumbs/healthcare-storyboard.jpg" alt="" width="582" height="444" loading="lazy" decoding="async">
+          <p>storyboard_v3.pdf <span>20 slides</span></p>
+        </div>
+
+        <div class="obj o-stamp" style="left:63%;top:22%;rotate:-8deg;--d:.6s" data-tidy="60%,15%"><small>STAMPED BY</small>ATHUL</div>
+
+        <div class="cursor" style="left:66%;top:44%"><svg viewBox="0 0 18 22" focusable="false"><path d="M1 1 L1 18 L6 13 L10 21 L13 19.5 L9 12 L16 12 Z" fill="#2450F0" stroke="#fff" stroke-width="1.5" stroke-linejoin="round"/></svg><span>Athul</span></div>
+
+        <div class="hint">psst, everything here is draggable
+          <svg width="40" height="22" viewBox="0 0 40 22" focusable="false"><path d="M2 16 C 12 4, 26 4, 36 12 M36 12 l-8 -1 M36 12 l-3 -7" fill="none" stroke="#4B5672" stroke-width="1.5" stroke-linecap="round"/></svg>
+        </div>
+      </div>
+
+      <div class="hero-copy">
+        <p class="kicker">Instructional designer <span class="est">est. 2019</span></p>
+        <h1 id="hero-title" class="hero-title">
+          <span class="w" style="--d:.1s">Training</span>
+          <span class="w" style="--d:.18s">people</span><br>
+          <span class="w" style="--d:.3s">actually</span>
+          <em><span class="w" style="--d:.42s">finish.</span><svg aria-hidden="true" focusable="false" viewBox="0 0 300 20" preserveAspectRatio="none"><path d="M4 14 C 70 6, 150 4, 296 10"/></svg></em>
+        </h1>
+        <p class="lede">Seven years designing <b>eLearning</b>, <b>enterprise enablement</b> and <b>learning analytics</b>. Made by hand, checked with data.</p>
+        <div class="ctas">
+          <a class="btn" href="#work">See the work <span aria-hidden="true">↓</span></a>
+          <a class="btn btn--secondary" href="documents/athul-nath-p-resume.pdf" download>Download resume<span class="visually-hidden"> (PDF)</span></a>
+        </div>
+      </div>
+
+      <div class="desk-ui">
+        <button type="button" class="toggle" id="grid-toggle" aria-pressed="true"><span class="sw" aria-hidden="true"></span>grid</button>
+        <button type="button" class="toggle dark" id="tidy-toggle">tidy up</button>
+      </div>
     </section>
 
     <!-- About ("The Human Behind the Work") with the photo in a polaroid frame -->
@@ -164,6 +214,14 @@
         </div>
         <p class="contact-mail">athulnair25@gmail.com</p>
         <p class="contact-resume"><a href="documents/athul-nath-p-resume.pdf" download>Download resume <span class="visually-hidden">(PDF)</span></a></p>
+        <div class="contact-objs" aria-hidden="true">
+          <figure class="o-polaroid">
+            <span class="tape"></span>
+            <img src="assets/photo.jpg" alt="" width="720" height="1280" loading="lazy" decoding="async">
+            <figcaption>hi, I’m Athul</figcaption>
+          </figure>
+          <div class="o-stamp"><small>STAMPED BY</small>ATHUL</div>
+        </div>
       </div>
     </section>
   </main>

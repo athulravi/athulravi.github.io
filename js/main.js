@@ -191,6 +191,85 @@
   setInterval(tick, 15000);
 })();
 
+// Desk hero: drag the objects, "tidy up" / "mess it up", and the grid toggle.
+// The objects are decorative (aria-hidden); the buttons are real buttons.
+//   - Dragging is for mouse and pen on wider screens. Touch never drags (it scrolls),
+//     and on phones the objects are laid out in a column instead.
+//   - Under reduced motion the tidy move is instant (css kills the transitions).
+(function () {
+  var desk = document.getElementById('desk');
+  if (!desk) return;
+
+  var objs = desk.querySelectorAll('.obj');
+  var wide = window.matchMedia('(min-width: 47.5625rem)'); // phone layout below 761px
+  var z = 10;
+
+  // Remember where each object starts so "mess it up" can put it back
+  objs.forEach(function (o) {
+    o.dataset.home = o.style.left + ',' + o.style.top + ',' + (o.style.rotate || '0deg');
+
+    o.addEventListener('pointerdown', function (e) {
+      if (!wide.matches || e.pointerType === 'touch' || e.button !== 0) return;
+      e.preventDefault();
+      o.setPointerCapture(e.pointerId);
+      o.classList.add('dragging');
+      o.style.zIndex = ++z;
+
+      var r = desk.getBoundingClientRect();
+      var sx = e.clientX, sy = e.clientY, ox = o.offsetLeft, oy = o.offsetTop;
+
+      function move(ev) {
+        // keep each object at least partly on the desk
+        var x = Math.min(Math.max((ox + ev.clientX - sx) / r.width * 100, -4), 96);
+        var y = Math.min(Math.max((oy + ev.clientY - sy) / r.height * 100, 0), 94);
+        o.style.left = x + '%';
+        o.style.top = y + '%';
+      }
+      function up() {
+        o.classList.remove('dragging');
+        o.removeEventListener('pointermove', move);
+        o.removeEventListener('pointerup', up);
+        o.removeEventListener('pointercancel', up);
+      }
+      o.addEventListener('pointermove', move);
+      o.addEventListener('pointerup', up);
+      o.addEventListener('pointercancel', up);
+    });
+  });
+
+  // Tidy up / mess it up
+  var tidyBtn = document.getElementById('tidy-toggle');
+  var tidy = false;
+  if (tidyBtn) {
+    tidyBtn.addEventListener('click', function () {
+      tidy = !tidy;
+      tidyBtn.textContent = tidy ? 'mess it up' : 'tidy up';
+      objs.forEach(function (o) {
+        if (tidy) {
+          var t = o.dataset.tidy.split(',');
+          o.style.left = t[0];
+          o.style.top = t[1];
+          o.style.rotate = '0deg';
+        } else {
+          var h = o.dataset.home.split(',');
+          o.style.left = h[0];
+          o.style.top = h[1];
+          o.style.rotate = h[2];
+        }
+      });
+    });
+  }
+
+  // Grid on/off (the grid is body::before, see css/base.css)
+  var gridBtn = document.getElementById('grid-toggle');
+  if (gridBtn) {
+    gridBtn.addEventListener('click', function () {
+      var off = document.body.classList.toggle('no-grid');
+      gridBtn.setAttribute('aria-pressed', off ? 'false' : 'true');
+    });
+  }
+})();
+
 // Smooth scroll (Lenis). Runs only when the visitor has NOT asked for reduced
 // motion. Lenis eases the mouse wheel / trackpad but still moves the real page
 // scroll position, so keyboard focus, find-in-page and sticky/scroll-driven CSS
