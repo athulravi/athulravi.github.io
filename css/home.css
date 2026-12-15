@@ -12,7 +12,7 @@
   left: 0;
   right: 0;
   z-index: 20;
-  width: min(var(--sheet-max), 100% - 2 * var(--frame)); /* same as the paper sheet */
+  width: min(var(--sheet-max), 100% - 2 * var(--frame));
   height: var(--dock-h);
   margin-inline: auto;
   pointer-events: none;
@@ -32,7 +32,6 @@
   position: absolute;
   inset: 0;
   background-color: var(--paper);
-  background-image: var(--paper-margin), var(--paper-lines);
   box-shadow:
     0 1px 0 var(--line),
     0 6px 14px -10px rgba(15, 23, 42, 0.3);
@@ -109,7 +108,6 @@
   /* Same lined paper + margin line as <main>. The masthead is a whole number
      of rules tall (2 + title + 1), so the lines run on into <main> seamlessly. */
   background-color: var(--paper);
-  background-image: var(--paper-margin), var(--paper-lines);
   background-position: 0 0, 0 var(--rule-offset);
   padding-top: calc(2 * var(--rule));
   padding-bottom: var(--rule);

@@ -148,3 +148,57 @@
   document.documentElement.classList.add('reveal-ready');
   targets.forEach(function (el) { observer.observe(el); });
 })();
+
+// Smooth scroll (Lenis). Runs only when the visitor has NOT asked for reduced
+// motion. Lenis eases the mouse wheel / trackpad but still moves the real page
+// scroll position, so keyboard focus, find-in-page and sticky/scroll-driven CSS
+// keep working. If the CDN script fails to load, the page just scrolls natively.
+(function () {
+  if (!window.Lenis) return;
+
+  var root = document.documentElement;
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+  var lenis = null;
+  var frame = 0;
+
+  function loop(time) {
+    lenis.raf(time);
+    frame = requestAnimationFrame(loop);
+  }
+
+  function start() {
+    if (lenis || reduce.matches) return;
+    lenis = new Lenis();
+    frame = requestAnimationFrame(loop);
+  }
+
+  function stop() {
+    if (!lenis) return;
+    cancelAnimationFrame(frame);
+    lenis.destroy(); // also removes the .lenis classes from <html>
+    lenis = null;
+  }
+
+  function sync() { reduce.matches ? stop() : start(); }
+
+  // In-page links (#about, #contact...): with Lenis on, glide there but land
+  // below the fixed header (the same gap CSS scroll-padding-top gives native
+  // scrolling), then move focus to the target so keyboard/screen-reader users follow.
+  document.addEventListener('click', function (e) {
+    if (!lenis || e.defaultPrevented || e.button !== 0 ||
+        e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    var link = e.target.closest && e.target.closest('a[href^="#"]');
+    if (!link || link.getAttribute('href') === '#') return;
+    var target = document.getElementById(decodeURIComponent(link.getAttribute('href').slice(1)));
+    if (!target) return;
+    e.preventDefault();
+    var pad = parseFloat(getComputedStyle(root).scrollPaddingTop) || 0;
+    lenis.scrollTo(target, { offset: -pad });
+    history.pushState(null, '', link.getAttribute('href'));
+    if (!target.hasAttribute('tabindex')) target.setAttribute('tabindex', '-1');
+    target.focus({ preventScroll: true });
+  });
+
+  if (reduce.addEventListener) reduce.addEventListener('change', sync);
+  sync();
+})();

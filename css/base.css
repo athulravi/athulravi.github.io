@@ -1,4 +1,4 @@
-/* Base: reset, type, layout, nav, footer. No decoration in Stage 1. */
+/* Base: reset, desk background, type, layout, footer. */
 
 /* ---------- Reset ---------- */
 *,
@@ -10,12 +10,8 @@
 html {
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
-  scroll-padding-top: var(--rule);
-}
-
-/* Home: anchors and keyboard focus always land below the dock strip */
-html.dock-ready {
-  scroll-padding-top: calc(var(--dock-h) + var(--rule));
+  background: var(--desk);
+  scroll-padding-top: 6rem; /* anchors land below the fixed header (Stage 2) */
 }
 
 body,
@@ -31,68 +27,85 @@ svg {
   height: auto;
 }
 
-/* ---------- Page background ---------- */
-/* html = grid-paper desk; body = lined notebook sheet sitting on it. */
-html {
-  min-height: 100%;
-  background-color: var(--desk);
-  background-image:
-    linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
-    linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
-  background-size: var(--grid-cell) var(--grid-cell);
-}
-
-/* ---------- Body (the paper sheet) ---------- */
+/* ---------- Body + desk background ---------- */
 body {
-  width: min(var(--sheet-max), 100% - 2 * var(--frame));
-  margin: var(--frame) auto;
-  min-height: calc(100vh - 2 * var(--frame));
-  border: 1px solid var(--line);
-  box-shadow:
-    0 1px 2px rgba(15, 23, 42, 0.06),
-    0 8px 24px rgba(15, 23, 42, 0.10);
-  background: var(--paper);
+  position: relative;
+  min-height: 100vh;
+  background: var(--desk);
   color: var(--ink);
   font-family: var(--font-body);
   font-size: var(--fs-base);
   line-height: var(--lh-body);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: clip; /* nothing may scroll sideways */
   display: flex;
   flex-direction: column;
 }
 
-/* ---------- Lined area: only <main>, starting under the nav ---------- */
-/* Rule: everything inside <main> uses heights/margins in multiples of --rule,
-   and no borders (use outline or box-shadow) so text stays on the lines. */
+/* Hand-drawn pencil grid, fixed behind everything. A later "grid" toggle adds
+   body.no-grid to fade it. */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background: url("../assets/grid.svg") 0 0 / var(--grid-tile) var(--grid-tile);
+  transition: opacity 0.5s var(--ease);
+}
+
+body.no-grid::before {
+  opacity: 0;
+}
+
+/* Faint paper grain over the page (multiplied, never blocks clicks) */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  opacity: 0.5;
+  mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='260' height='260'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .4  0 0 0 0 .4  0 0 0 0 .45  0 0 0 .06 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+}
+
+/* Content sits above the grid and grain */
+main,
+header,
+footer,
+.dock {
+  position: relative;
+  z-index: 2;
+}
+
 main {
   flex: 1;
-  /* left margin line + horizontal notebook lines (tokens in css/tokens.css) */
-  background-image: var(--paper-margin), var(--paper-lines);
-  background-position: 0 0, 0 var(--rule-offset);
 }
 
-/* ---------- Type on the rhythm ---------- */
+/* ---------- Type ---------- */
 h1, h2, h3 {
-  font-weight: 600;
-  line-height: var(--rule);
-  margin-bottom: var(--rule);
+  font-weight: 700;
+  line-height: var(--lh-tight);
+  letter-spacing: -0.03em;
+  margin-bottom: var(--space-3);
 }
 
-h1 { font-size: 1.75rem; }
-h2 {
-  font-family: var(--font-serif);
-  font-size: var(--fs-lg);
-}
+h1 { font-size: clamp(2.25rem, 7vw, 4.5rem); letter-spacing: -0.055em; }
+h2 { font-size: clamp(1.75rem, 4.5vw, 3rem); letter-spacing: -0.045em; }
 h3 { font-size: var(--fs-md); }
 
-@media (min-width: 48rem) {
-  h1 {
-    font-size: var(--fs-xl);
-    line-height: calc(2 * var(--rule));
-  }
+/* Blue italic serif words inside headlines: <em> */
+h1 em, h2 em, h3 em {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 400;
+  color: var(--blue);
+  letter-spacing: -0.02em;
 }
 
 p + p {
-  margin-top: var(--rule);
+  margin-top: var(--space-3);
 }
 
 a {
@@ -101,7 +114,7 @@ a {
 }
 
 a:hover {
-  color: var(--navy);
+  color: var(--blue-deep);
 }
 
 /* ---------- Focus ---------- */
@@ -126,18 +139,13 @@ a:hover {
 /* ---------- Layout ---------- */
 .container {
   width: 100%;
+  max-width: var(--max);
+  margin-inline: auto;
   padding-inline: var(--gutter);
 }
 
-@media (min-width: 48rem) {
-  .container {
-    padding-left: calc(var(--margin-x) + 1rem); /* text clears the margin line */
-    padding-right: calc(2 * var(--gutter));
-  }
-}
-
 .section {
-  padding-block: calc(2 * var(--rule));
+  padding-block: var(--space-6);
 }
 
 /* ---------- Buttons ---------- */
@@ -146,12 +154,12 @@ a:hover {
   align-items: center;
   justify-content: center;
   min-height: var(--tap);
-  padding: 0 var(--space-3);
-  background: var(--navy);
+  padding: 0 var(--space-4);
+  background: var(--ink);
   color: var(--on-dark);
   font-weight: 600;
   text-decoration: none;
-  border-radius: var(--radius);
+  border-radius: 999px;
 }
 
 .btn:hover {
@@ -159,11 +167,10 @@ a:hover {
   color: var(--on-dark);
 }
 
-/* ---------- Header (Case study / Lab only): one back link ---------- */
-/* Home has no header: visitors scroll. */
+/* ---------- Header (case study / lab pages): one back link ---------- */
 .site-header {
   background: var(--paper);
-  border-bottom: 1px solid var(--line);
+  border-bottom: 1px solid var(--hair);
   padding-block: var(--space-2);
 }
 
@@ -185,20 +192,21 @@ a:hover {
 /* ---------- Footer ---------- */
 .site-footer {
   background: var(--paper);
-  border-top: 1px solid var(--line);
-  padding-block: var(--rule);
+  border-top: 1px solid var(--hair);
+  padding-block: var(--space-4);
 }
 
 .site-footer h2 {
   font-size: var(--fs-md);
-  margin-bottom: 0;
+  letter-spacing: -0.02em;
+  margin-bottom: var(--space-2);
 }
 
 .contact-list {
   list-style: none;
   padding: 0;
-  margin-bottom: var(--rule);
-  overflow-wrap: anywhere; /* long email/URL text wraps at 360px instead of overflowing */
+  margin-bottom: var(--space-4);
+  overflow-wrap: anywhere; /* long email/URL wraps at 360px */
 }
 
 .contact-list a {
@@ -215,10 +223,32 @@ a:hover {
   display: flex;
   flex-wrap: wrap;
   gap: 0 var(--space-4);
+  color: var(--ink-2);
 }
 
 .footer-meta p + p {
   margin-top: 0;
+}
+
+/* ---------- Smooth scroll (Lenis) ----------
+   js/main.js starts Lenis only when the visitor has NOT asked for reduced motion.
+   These are the rules Lenis recommends: normal page height, and no native
+   smooth-scroll fighting Lenis. */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+.lenis.lenis-stopped {
+  overflow: clip;
 }
 
 /* ---------- Print: plain white page ---------- */
@@ -229,27 +259,23 @@ a:hover {
     background: #FFFFFF;
   }
 
-  body {
-    width: auto;
-    margin: 0;
-    border: 0;
-    box-shadow: none;
+  body::before,
+  body::after {
+    display: none;
   }
 }
 
 /* ---------- TODO marker (visible placeholder for missing content) ---------- */
-/* Inline (not inline-block) so its border never changes the line height;
-   line-height: 1 keeps the mono font from pushing the line box past one rule. */
 .todo {
   display: inline;
   line-height: 1;
   padding: 2px var(--space-2);
-  border: 1px dashed var(--navy);
-  border-radius: var(--radius);
+  border: 1px dashed var(--blue);
+  border-radius: 6px;
   font-family: var(--font-mono);
   font-size: var(--fs-base);
-  color: var(--navy);
-  background: #FFFFFF;
+  color: var(--blue-deep);
+  background: var(--paper);
   -webkit-box-decoration-break: clone;
   box-decoration-break: clone;
 }
@@ -264,7 +290,6 @@ a:hover {
     scroll-behavior: auto !important;
   }
 
-  /* Later stages: tilted frames/tags add the .tilt class; it is cancelled here. */
   .tilt {
     transform: none !important;
     rotate: none !important;
