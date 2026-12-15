@@ -894,6 +894,8 @@
   pointer-events: none;
 }
 
+.contact-objs .o-polaroid img { object-position: 50% 30%; }
+
 .contact-objs .o-polaroid {
   position: absolute;
   top: 0;

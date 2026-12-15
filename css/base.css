@@ -20,6 +20,10 @@ p, ul, ol, figure {
   margin: 0;
 }
 
+picture {
+  display: contents;
+}
+
 img,
 svg {
   display: block;
