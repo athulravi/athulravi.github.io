@@ -68,28 +68,17 @@
   /* Desk background */
   --grid-tile: 768px;     /* assets/grid.svg tile size */
 
-  /* ---- Legacy bridge ----------------------------------------------------
-     home.css / motion.css still hold the OLD page (About + Work panels).
-     These aliases keep it readable until Stages 2-6 replace it. Delete them
-     as each old block goes. */
-  --line: var(--hair);
-  --navy: var(--ink);
-  --yellow: var(--sun);
-  --on-yellow: var(--ink);
+  /* Tape on the Work screenshots */
   --marker: rgba(255, 233, 138, 0.7);
   --tape-blue: rgba(36, 80, 240, 0.25);
-  --rule: 2rem;
-  --rule-offset: 0px;
-  --sheet-max: 1100px;
-  --frame: 16px;
-  --dock-h: 84px;       /* height reserved for the floating header */
+
+  /* Floating header: height reserved above the stacking Work panels (read by js/main.js) */
+  --dock-h: 84px;
   --sticky-top: calc(var(--dock-h) + 16px);
-  --font-quote: var(--font-serif);
 }
 
 @media (min-width: 48rem) {
   :root {
     --gutter: 2rem;
-    --frame: 32px;
   }
 }

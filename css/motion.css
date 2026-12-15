@@ -3,8 +3,7 @@
    - Everything here is inside prefers-reduced-motion: no-preference.
    - .reveal-ready (added by js/main.js) enables "hidden until revealed" states,
      so if main.js never runs, nothing is ever hidden.
-   - Only opacity, translate, rotate and scale animate. One decorative,
-     paint-only exception: the marker sweep.
+   - Only opacity, translate, rotate and scale animate.
    - No will-change. */
 
 @media (prefers-reduced-motion: no-preference) {
@@ -27,35 +26,6 @@
   }
 
   /* =======================================================
-     3. About moments
-     ======================================================= */
-
-  /* Polaroid settles from 6deg to its final 2deg tilt */
-  .reveal-ready .polaroid[data-reveal] {
-    transition:
-      opacity 900ms var(--ease-out),
-      translate 900ms var(--ease-out),
-      rotate 900ms var(--ease-out);
-    transition-delay: var(--delay, 0ms);
-  }
-
-  .reveal-ready .polaroid[data-reveal]:not(.is-in) {
-    rotate: 6deg;
-  }
-
-  /* Underline band sweeps left to right after the quote appears
-     (box-decoration-break: clone, so each wrapped line's band sweeps together) */
-  .reveal-ready .about-quote .marker {
-    background-size: 0% 100%;
-    transition: background-size 900ms var(--ease-out);
-    transition-delay: calc(var(--delay, 0ms) + 450ms);
-  }
-
-  .reveal-ready .about-quote.is-in .marker {
-    background-size: 100% 100%;
-  }
-
-  /* =======================================================
      3b. Work: panels 01-04 stack on scroll. Each panel sticks at its own --stick offset
      (js/main.js: just under the floating header, or higher up if the panel is taller than
      the window, so its bottom is always reachable). .stack-on is set by the script on
@@ -71,35 +41,4 @@
   .stack-on .panel-stack .panel:nth-child(2) { z-index: 2; }
   .stack-on .panel-stack .panel:nth-child(3) { z-index: 3; }
   .stack-on .panel-stack .panel:nth-child(4) { z-index: 4; }
-
-  /* =======================================================
-     4. Parallax on decoration only (scroll-driven; static elsewhere)
-     ======================================================= */
-  @supports (animation-timeline: view()) {
-    .polaroid {
-      view-timeline-name: --polaroid;
-    }
-
-    .polaroid::before {
-      animation: tape-a linear both;
-      animation-timeline: --polaroid;
-      animation-range: entry 0% exit 100%;
-    }
-
-    .polaroid::after {
-      animation: tape-b linear both;
-      animation-timeline: --polaroid;
-      animation-range: entry 0% exit 100%;
-    }
-
-    @keyframes tape-a {
-      from { translate: 0 10px; }
-      to   { translate: 0 -10px; }
-    }
-
-    @keyframes tape-b {
-      from { translate: 0 -10px; }
-      to   { translate: 0 10px; }
-    }
-  }
 }

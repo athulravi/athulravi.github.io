@@ -30,8 +30,8 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;600&family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;500;600;700&family=Silkscreen&display=swap">
   <link rel="stylesheet" href="css/tokens.css">
   <link rel="stylesheet" href="css/base.css">
-  <link rel="stylesheet" href="css/home.css">
   <link rel="stylesheet" href="css/desk.css">
+  <link rel="stylesheet" href="css/about.css">
   <link rel="stylesheet" href="css/work.css">
   <link rel="stylesheet" href="css/motion.css">
   <!-- Progressive enhancement: motion styles apply only when JS runs -->
@@ -164,21 +164,59 @@
       </div>
     </section>
 
-    <!-- About ("The Human Behind the Work") with the photo in a polaroid frame -->
-    <section id="about" class="section container about" aria-labelledby="about-title">
-      <h2 id="about-title" data-reveal>The Human Behind the Work</h2>
-      <p class="about-lead" data-reveal>Hey! I'm an Instructional Designer, learning enthusiast, and someone who genuinely enjoys figuring out how people learn best.</p>
+    <!-- About: a desk spread. Experience list: every name, title and date comes from
+         documents/athul-nath-p-resume.pdf (the single source of truth). -->
+    <section id="about" class="about container" aria-labelledby="about-title">
+      <div class="about-spread">
+        <figure class="about-polaroid" data-reveal>
+          <span class="tape tape--l" aria-hidden="true"></span>
+          <span class="tape tape--r" aria-hidden="true"></span>
+          <picture>
+            <source type="image/webp" srcset="assets/photos/about.webp">
+            <img src="assets/photos/about.jpg" alt="Athul Nath P smiling, with two kittens perched on his back" width="880" height="1100" loading="lazy" decoding="async">
+          </picture>
+        </figure>
 
-      <figure class="polaroid tilt" data-reveal="settle">
-        <!-- Fixed-size frame (CSS) + intrinsic width/height: no layout shift -->
-        <picture>
-          <source type="image/webp" srcset="assets/photos/about.webp">
-          <img class="polaroid-photo" src="assets/photos/about.jpg" alt="Athul Nath P smiling, with two kittens perched on his back" width="880" height="1100" loading="lazy" decoding="async">
-        </picture>
-      </figure>
+        <div class="about-text">
+          <span class="eyebrow" data-reveal>( 02 ) — About</span>
+          <h2 id="about-title" class="display" data-reveal>The human <em>behind the work</em></h2>
+          <p class="about-lead" data-reveal>Hey! I’m an Instructional Designer, learning enthusiast, and someone who genuinely enjoys figuring out how people learn best.</p>
+          <p data-reveal>Over the last 7 years, I’ve worked across industries, turning complex ideas into engaging learning experiences. From e-learning and interactive modules to technical training, I enjoy exploring the intersection of learning, design, technology, and creativity.</p>
+        </div>
+      </div>
 
-      <p data-reveal>Over the last 7 years, I've worked across industries, turning complex ideas into engaging learning experiences. From e-learning and interactive modules to technical training, I enjoy exploring the intersection of learning, design, technology, and creativity.</p>
-      <p class="about-quote" data-reveal>I believe good learning design isn't just about delivering information; it's about <span class="marker">making people curious enough to want to learn more</span>.</p>
+      <div class="exp" data-reveal>
+        <h3 class="exp-title">Experience</h3>
+        <ul class="exp-list">
+          <li class="exp-row">
+            <span class="exp-when">2026 Jan – 2026 Aug</span>
+            <span class="exp-main"><span class="exp-role">Instructional Designer – Project Manager</span><span class="exp-co">Ansrsource</span></span>
+            <span class="exp-tag">Contractual role</span>
+          </li>
+          <li class="exp-row">
+            <span class="exp-when">2025 Aug – 2025 Dec</span>
+            <span class="exp-main"><span class="exp-role">Senior Learning Designer</span><span class="exp-co">Databricks</span></span>
+            <span class="exp-tag">Contractual role</span>
+          </li>
+          <li class="exp-row">
+            <span class="exp-when">2024 Oct – 2025 May</span>
+            <span class="exp-main"><span class="exp-role">Senior Learning Designer</span><span class="exp-co">Learnnovators</span></span>
+            <span class="exp-tag">Contractual role</span>
+          </li>
+          <li class="exp-row">
+            <span class="exp-when">2024 Jan – 2024 Sep</span>
+            <span class="exp-main"><span class="exp-role">Senior Associate Instructional Designer</span><span class="exp-co">Internshala</span></span>
+          </li>
+          <li class="exp-row">
+            <span class="exp-when">2021 Nov – 2023 Apr</span>
+            <span class="exp-main"><span class="exp-role">Academic specialist</span><span class="exp-co">Byju’s</span></span>
+          </li>
+          <li class="exp-row">
+            <span class="exp-when">2019 Jan – 2021 Oct</span>
+            <span class="exp-main"><span class="exp-role">Instructional Designer</span><span class="exp-co">Learnzyt</span></span>
+          </li>
+        </ul>
+      </div>
     </section>
 
     <!-- Work: the panels below are generated from data/projects.json (js/projects.js has the
@@ -345,7 +383,7 @@
             </picture>
             <figcaption>hi, I’m Athul</figcaption>
           </figure>
-          <div class="o-stamp"><small>STAMPED BY</small>ATHUL</div>
+          <div class="o-stamp">let's talk!</div>
         </div>
       </div>
     </section>
