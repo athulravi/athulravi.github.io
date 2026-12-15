@@ -195,7 +195,7 @@
   var msgs = [
     'Hello, welcome to my desk',
     'Currently: open to L&D roles',
-    'Based in Calicut, India'
+    'Based in India'
   ];
   var i = 0;
   var paused = false;
@@ -223,7 +223,7 @@
   setInterval(next, 3200);
 })();
 
-// Header clock: live time in Calicut (Asia/Kolkata). Updates the text only once
+// Header clock: live time in India (Asia/Kolkata). Updates the text only once
 // a minute-ish and is not a live region, so screen readers are not interrupted.
 (function () {
   var el = document.getElementById('clock-time');
@@ -231,7 +231,7 @@
   function tick() {
     el.textContent = new Date().toLocaleTimeString('en-GB', {
       hour: '2-digit', minute: '2-digit', timeZone: 'Asia/Kolkata'
-    }) + ' Calicut';
+    }) + ' India';
   }
   tick();
   setInterval(tick, 15000);
