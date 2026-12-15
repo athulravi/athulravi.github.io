@@ -36,7 +36,7 @@
   --lh-tight: 1.1;
 
   /* Letter-spacing scale (see base.css) */
-  --track-lg: -0.05em;    /* 56px and up */
+  --track-lg: -0.045em;   /* 56px and up (about -0.05em; eased slightly so "rn" in Learning does not fuse) */
   --track-md: -0.035em;   /* 32 to 56px */
   --track-sm: -0.02em;    /* below 32px; also the tightest allowed for serif */
 

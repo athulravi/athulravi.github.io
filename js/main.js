@@ -227,7 +227,8 @@
       function move(ev) {
         // keep each object at least partly on the desk
         var x = Math.min(Math.max((ox + ev.clientX - sx) / r.width * 100, -4), 96);
-        var y = Math.min(Math.max((oy + ev.clientY - sy) / r.height * 100, 0), 94);
+        var topMin = parseFloat(getComputedStyle(desk).getPropertyValue('--top-min')) || 0; // stay below the header
+        var y = Math.min(Math.max((oy + ev.clientY - sy) / r.height * 100, topMin / r.height * 100), 94);
         o.style.setProperty('--x', x + '%');
         o.style.setProperty('--y', y + '%');
       }
@@ -256,7 +257,7 @@
           if (full) {
             var t = o.dataset.tidy.split(',');
             o.style.setProperty('--x', t[0]);
-            o.style.setProperty('--y', t[1]);
+            o.style.setProperty('--y', 'max(var(--top-min), ' + t[1] + ')');
           } else {
             o.style.removeProperty('--x'); // mid widths: three objects, just straighten them
             o.style.removeProperty('--y');
