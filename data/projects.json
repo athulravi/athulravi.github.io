@@ -1,0 +1,94 @@
+{
+  "projects": [
+    {
+      "number": "01",
+      "theme": "audit",
+      "filter": "analytics",
+      "category": "Learning analytics",
+      "title": "Engagement & pacing audit",
+      "emphasis": "audit",
+      "description": "Do learners actually keep up? An interactive audit of real xAPI activity that turns five questions into five decisions a course team can act on.",
+      "facts": [
+        { "label": "For", "value": "L&D leads" },
+        { "label": "Data", "value": "829 learners" },
+        { "label": "Role", "value": "Analyst & designer" },
+        { "label": "Year", "value": "2026" }
+      ],
+      "bullets": [
+        "306,741 xAPI statements cleaned and modelled",
+        "Question-led explorer with filters and data tables",
+        "Decision board linking each finding to an action"
+      ],
+      "actions": [
+        { "label": "Open dashboard", "href": "projects/engagement-audit/", "primary": true, "arrow": true },
+        { "label": "Read case study", "href": null }
+      ],
+      "tags": ["xAPI", "Learning analytics", "Data storytelling"],
+      "image": { "src": "assets/thumbs/engagement-audit.jpg", "alt": "Screenshot of the Engagement and pacing audit dashboard", "width": 1200, "height": 675 }
+    },
+    {
+      "number": "02",
+      "theme": "erp",
+      "filter": "enterprise",
+      "category": "Enterprise systems",
+      "title": "ERP go-live enablement kit",
+      "emphasis": "enablement",
+      "description": "A fictional rollout for six sales coordinators: task analysis, plan, quick guide, simulation, readiness check.",
+      "facts": [
+        { "label": "For", "value": "Sales coordinators" },
+        { "label": "Scope", "value": "Order-to-cash" },
+        { "label": "Role", "value": "Training lead" },
+        { "label": "Note", "value": "Fictional scenario" }
+      ],
+      "bullets": [],
+      "actions": [
+        { "label": "Open kit", "href": "projects/erp-kit/", "primary": true, "arrow": true },
+        { "label": "How it was built", "href": null }
+      ],
+      "tags": ["Task analysis", "Simulation", "Fictional scenario"],
+      "image": { "src": "assets/thumbs/erp-kit.jpg", "alt": "Screenshot of the ERP go-live enablement kit", "width": 1200, "height": 675 }
+    },
+    {
+      "number": "03",
+      "theme": "rise",
+      "filter": "elearning",
+      "category": "eLearning · Rise 360",
+      "title": "Dementia care: communication strategies",
+      "emphasis": "communication",
+      "description": "An accessible module that helps care staff connect with residents living with dementia.",
+      "facts": [
+        { "label": "For", "value": "Care staff" },
+        { "label": "Role", "value": "ID & developer" },
+        { "label": "Standard", "value": "WCAG 2.2" },
+        { "label": "Tool", "value": "Rise 360" }
+      ],
+      "bullets": [],
+      "actions": [
+        { "label": "Launch module", "href": "https://athulravi.github.io/Articulate-demo/", "primary": true, "arrow": true },
+        { "label": "Storyboard", "href": null }
+      ],
+      "tags": ["Rise 360", "Healthcare", "Accessibility"],
+      "image": { "src": "assets/thumbs/healthcare-rise.jpg", "alt": "Screenshot of the Dementia care module in Rise 360", "width": 1200, "height": 520, "wide": true }
+    },
+    {
+      "number": "04",
+      "theme": "story",
+      "filter": "storyboards",
+      "category": "Storyboards",
+      "title": "Preceptor refresher storyboard",
+      "emphasis": "storyboard",
+      "description": "",
+      "facts": [
+        { "label": "For", "value": "Nurse preceptors" },
+        { "label": "Role", "value": "Storyboard developer" },
+        { "label": "Format", "value": "20-slide demo, full version on request" }
+      ],
+      "bullets": [],
+      "actions": [
+        { "label": "View storyboard", "href": "documents/healthcare-storyboard-demo.pdf", "primary": true, "arrow": true }
+      ],
+      "tags": ["Storyboarding", "Healthcare"],
+      "image": { "src": "assets/thumbs/healthcare-storyboard.jpg", "alt": "Preview of the Preceptor refresher storyboard", "width": 582, "height": 444 }
+    }
+  ]
+}

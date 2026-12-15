@@ -1,0 +1,409 @@
+/* Work: heading, filter chips and the folder-tab project panels.
+   Every corner is round; surfaces are subtle gradients with the paper grain on top. */
+
+.work {
+  padding-block: var(--space-6);
+}
+
+.work-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--space-4) var(--space-5);
+  margin-bottom: var(--space-5);
+}
+
+.work-head .display { margin-bottom: 0; }
+
+/* ---------- Filter chips (need JS: hidden without it) ---------- */
+.filters {
+  display: none;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.js .filters { display: flex; }
+
+.fchip {
+  min-height: var(--tap);
+  padding: 0 16px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--paper);
+  color: var(--ink-2);
+  box-shadow: 0 0 0 1px var(--hair);
+  font: 500 13px/1 var(--font-body);
+  cursor: pointer;
+  transition: background 0.25s, color 0.25s;
+}
+
+.fchip:hover { color: var(--ink); }
+
+.fchip[aria-pressed="true"] {
+  background: var(--ink);
+  color: #fff;
+  box-shadow: none;
+}
+
+.fchip .count {
+  margin-left: 4px;
+  font-size: 10px;
+  opacity: 0.7;
+  vertical-align: super;
+}
+
+/* ---------- Panels ---------- */
+.panel-stack {
+  --tab-step: 2.5rem;
+}
+
+.panel {
+  position: relative;
+  margin-bottom: var(--space-5);
+  border-radius: 24px;
+  /* --tab (the gradient's first colour) is also the tab colour; --ink-on / --ink-on-2 are text */
+  --grain: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='260' height='260'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .09 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  box-shadow: var(--shadow);
+}
+
+/* Folder tab: rounded top corners, with a soft curve where it meets the panel */
+.folder-tab {
+  position: relative;
+  display: inline-block;
+  margin: 0 0 -1px 2.5rem;
+  padding: 0 22px;
+  height: 34px;
+  border-radius: 14px 14px 0 0;
+  background-color: var(--tab);
+  background-image: var(--grain);
+  color: var(--ink-on);
+  font: 600 12px/34px var(--font-body);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.folder-tab::before,
+.folder-tab::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  width: 14px;
+  height: 14px;
+}
+
+.folder-tab::before {
+  left: -14px;
+  background: radial-gradient(circle at 0 0, transparent 13.5px, var(--tab) 14px);
+}
+
+.folder-tab::after {
+  right: -14px;
+  background: radial-gradient(circle at 100% 0, transparent 13.5px, var(--tab) 14px);
+}
+
+/* Tabs step along the top so stacked panels keep every tab visible */
+.panel:nth-child(2) .folder-tab { margin-left: calc(2.5rem + 1 * var(--tab-step)); }
+.panel:nth-child(3) .folder-tab { margin-left: calc(2.5rem + 2 * var(--tab-step)); }
+.panel:nth-child(4) .folder-tab { margin-left: calc(2.5rem + 3 * var(--tab-step)); }
+
+.panel-body {
+  position: relative;
+  display: grid;
+  gap: var(--space-5);
+  padding: 28px 24px 32px;
+  border-radius: 24px;
+  background-color: var(--tab);
+  background-image: var(--grain), var(--surface);
+  color: var(--ink-on);
+}
+
+/* ---------- The four colourways (gradients run almost top to bottom so the tab, which
+   uses the first colour, always matches the panel edge it sits on) ---------- */
+.panel--audit {
+  --tab: #101A33;
+  --surface: linear-gradient(172deg, #101A33 0%, #1A3BB8 100%);
+  --ink-on: #fff;
+  --ink-on-2: rgba(255, 255, 255, 0.82);
+  --accent: #C9D6FF;
+  --hair-on: rgba(255, 255, 255, 0.22);
+  --tag-bg: rgba(16, 26, 51, 0.45);
+}
+
+.panel--erp {
+  --tab: #1A3BB8;
+  --surface: linear-gradient(135deg, #1A3BB8 0%, #2450F0 55%, #4C74FF 100%);
+  --ink-on: #fff;
+  --ink-on-2: rgba(255, 255, 255, 0.88);
+  --accent: #E4EBFF;
+  --hair-on: rgba(255, 255, 255, 0.28);
+  --tag-bg: rgba(16, 26, 51, 0.4);
+}
+
+.panel--rise {
+  --tab: #FFE98A;
+  --surface: linear-gradient(172deg, #FFE98A 0%, #FFF6D6 100%);
+  --ink-on: #101A33;
+  --ink-on-2: #3C4560;
+  --accent: #1A3BB8;
+  --hair-on: rgba(16, 26, 51, 0.18);
+  --tag-bg: rgba(255, 253, 248, 0.75);
+}
+
+.panel--story {
+  --tab: #101A33;
+  --surface: linear-gradient(172deg, #101A33 0%, #1E2A4F 100%);
+  --ink-on: #fff;
+  --ink-on-2: rgba(255, 255, 255, 0.82);
+  --accent: #C9D6FF;
+  --hair-on: rgba(255, 255, 255, 0.22);
+  --tag-bg: rgba(255, 255, 255, 0.14);
+}
+
+/* Focus outline that shows on each colour */
+.panel :focus-visible { outline-color: #fff; }
+.panel--rise :focus-visible { outline-color: var(--ink); }
+
+/* ---------- Text ---------- */
+.panel-text > * { margin: 0; }
+
+.num {
+  display: block;
+  font: italic 400 18px/1 var(--font-serif);
+  letter-spacing: var(--track-sm);
+  color: var(--ink-on-2);
+}
+
+.label {
+  display: inline-block;
+  margin: 14px 0 16px;
+  padding-bottom: 9px;
+  border-bottom: 1.5px solid var(--accent);
+  font: 600 11px/1 var(--font-body);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.panel-text h3 {
+  margin: 0 0 14px;
+  font-size: clamp(1.75rem, 3.2vw, 2.5rem);
+  line-height: 1.02;
+  letter-spacing: var(--track-sm); /* under 32px */
+  color: var(--ink-on);
+}
+
+@media (min-width: 62.5rem) { .panel-text h3 { letter-spacing: var(--track-md); } } /* 32px and up */
+
+.panel-text h3 em {
+  color: inherit;
+  font-size: 1.1em;
+  line-height: 0.9;
+  letter-spacing: var(--track-sm);
+}
+
+.panel-desc {
+  max-width: 46ch;
+  font-size: 1rem;
+  color: var(--ink-on-2);
+}
+
+/* Facts strip with hairline dividers */
+.facts {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  margin: 24px 0;
+  border-top: 1px solid var(--hair-on);
+  border-bottom: 1px solid var(--hair-on);
+}
+
+.facts > div { padding: 12px 12px 12px 0; }
+
+.facts dt {
+  margin: 0 0 7px;
+  font: 600 10.5px/1 var(--font-body);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink-on-2);
+}
+
+.facts dd {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.3;
+  font-weight: 500;
+  color: var(--ink-on);
+}
+
+.feats {
+  margin: 0 0 24px;
+  padding: 0;
+  list-style: none;
+  font-size: 15px;
+  color: var(--ink-on);
+}
+
+.feats li {
+  display: flex;
+  gap: 10px;
+  margin: 7px 0;
+}
+
+.feats li::before {
+  content: "";
+  flex: none;
+  width: 14px;
+  height: 14px;
+  margin-top: 4px;
+  border-radius: 4px;
+  box-shadow: inset 0 0 0 1.5px var(--accent);
+}
+
+.panel-text .actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 24px 0 22px;
+}
+
+.facts + .actions { margin-top: 24px; }
+
+.actions .btn {
+  min-height: 44px;
+  padding: 0 18px;
+  font-size: 14px;
+  border-radius: 14px;
+}
+
+/* Buttons on dark panels: light primary, outlined secondary */
+.panel--audit .btn,
+.panel--erp .btn,
+.panel--story .btn {
+  background: var(--paper);
+  color: var(--ink);
+  box-shadow: 0 8px 20px -12px rgba(0, 0, 0, 0.5);
+}
+
+.panel--audit .btn:hover,
+.panel--erp .btn:hover,
+.panel--story .btn:hover { background: #fff; color: var(--blue-deep); }
+
+.panel--audit .btn--secondary,
+.panel--erp .btn--secondary,
+.panel--story .btn--secondary {
+  background: transparent;
+  color: #fff;
+  box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, 0.55);
+}
+
+.panel--audit .btn--secondary:hover,
+.panel--erp .btn--secondary:hover,
+.panel--story .btn--secondary:hover { background: rgba(255, 255, 255, 0.14); color: #fff; }
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tag {
+  padding: 7px 11px;
+  border-radius: 999px;
+  background: var(--tag-bg);
+  color: var(--ink-on);
+  font: 500 12px/1 var(--font-body);
+}
+
+/* ---------- Screenshot: taped, rounded 14px ---------- */
+.shot-frame {
+  position: relative;
+  align-self: center;
+  padding: 10px;
+  border-radius: 14px;
+  background: #fff;
+  box-shadow: 0 2px 6px rgba(16, 26, 51, 0.2), 0 24px 40px -24px rgba(16, 26, 51, 0.5);
+}
+
+.shot-frame::before,
+.shot-frame::after {
+  content: "";
+  position: absolute;
+  top: -8px;
+  width: 4.5rem;
+  height: 1.25rem;
+  border-radius: 3px;
+}
+
+.shot-frame::before {
+  left: -1.25rem;
+  background: var(--marker);
+  transform: rotate(-35deg);
+}
+
+.shot-frame::after {
+  right: -1.25rem;
+  background: var(--tape-blue);
+  transform: rotate(35deg);
+}
+
+.shot-clip {
+  overflow: hidden;
+  border-radius: 8px;
+  background: var(--blue-tint); /* shows only while the image loads */
+}
+
+.shot {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+@media (min-width: 48rem) {
+  .panel-stack { --tab-step: 9rem; }
+
+  .panel-body {
+    grid-template-columns: 1.15fr 1fr;
+    gap: 40px;
+    padding: 44px;
+  }
+
+  .facts { grid-template-columns: repeat(var(--n, 4), 1fr); }
+  .facts > div + div { padding-left: 14px; border-left: 1px solid var(--hair-on); }
+}
+
+/* ---------- Motion (hover lift, filter in/out) ---------- */
+.panel { transition: box-shadow 0.5s var(--ease); }
+
+@media (prefers-reduced-motion: no-preference) {
+  .panel {
+    transition: transform 0.5s var(--ease), box-shadow 0.5s var(--ease);
+  }
+
+  .reveal-ready .panel[data-reveal] {
+    transition:
+      opacity var(--dur-reveal) var(--ease-out),
+      translate var(--dur-reveal) var(--ease-out),
+      transform 0.5s var(--ease),
+      box-shadow 0.5s var(--ease),
+      scale 0.35s var(--ease);
+    transition-delay: var(--delay, 0ms), var(--delay, 0ms), 0ms, 0ms, 0ms;
+  }
+
+  .panel:hover { transform: translateY(-4px); }
+
+  .shot { transition: transform 0.8s var(--ease); }
+  .panel:hover .shot { transform: scale(1.025); }
+
+  /* Filter: leaving panels fade and shrink a little; entering ones start from there */
+  .panel.is-leaving,
+  .reveal-ready .panel[data-reveal].is-in.is-leaving {
+    opacity: 0;
+    scale: 0.97;
+    translate: 0 12px;
+  }
+}
+
+.panel-stack:empty { display: none; }

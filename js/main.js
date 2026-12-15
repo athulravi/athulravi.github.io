@@ -1,12 +1,11 @@
 // Shared script. The site must work fully without this file.
 
 // Work panels: allow sticky stacking only when a whole panel fits on screen
-// below the dock strip (tallest panel + --dock-h + 16px <= viewport).
+// below the floating header (tallest panel + --dock-h + 16px <= viewport).
 // Adds .stack-fits to <html>; css/motion.css does the rest (wide screens,
 // no-preference only).
 (function () {
-  var panels = document.querySelectorAll('.panel-stack .panel');
-  if (!panels.length) return;
+  if (!document.querySelector('.panel-stack .panel')) return;
 
   var root = document.documentElement;
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -17,7 +16,7 @@
 
   function check() {
     var tallest = 0;
-    panels.forEach(function (p) { tallest = Math.max(tallest, p.offsetHeight); });
+    document.querySelectorAll('.panel-stack .panel:not([hidden])').forEach(function (p) { tallest = Math.max(tallest, p.offsetHeight); });
     var fits = !reduce.matches &&
       // --sticky-top is calc(--dock-h + 16px); custom properties come back
       // unresolved, so add the parts here.
@@ -26,6 +25,8 @@
   }
 
   window.addEventListener('resize', check);
+  document.addEventListener('projects:rendered', check);
+  document.addEventListener('projects:filtered', check);
   if (reduce.addEventListener) reduce.addEventListener('change', check);
   check();
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(check);
@@ -63,6 +64,11 @@
 
   document.documentElement.classList.add('reveal-ready');
   targets.forEach(function (el) { observer.observe(el); });
+
+  // projects.js can rebuild the Work panels after this has run: watch the new ones too
+  document.addEventListener('projects:rendered', function () {
+    document.querySelectorAll('.panel-stack [data-reveal]').forEach(function (el) { observer.observe(el); });
+  });
 })();
 
 // Text shuffle on the header links. On hover or keyboard focus the letters
@@ -273,6 +279,68 @@
       gridBtn.setAttribute('aria-pressed', off ? 'false' : 'true');
     });
   }
+})();
+
+// Work filter chips: aria-pressed buttons. Panels that don't match fade out and are then
+// hidden; matching ones are un-hidden and fade in. Under reduced motion it is instant.
+(function () {
+  var chips = document.querySelectorAll('.fchip');
+  var status = document.getElementById('filter-status');
+  if (!chips.length) return;
+
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+  var OUT_MS = 350;
+  var timers = new WeakMap();
+
+  function apply(key) {
+    var panels = document.querySelectorAll('.panel-stack .panel');
+    var shown = 0;
+    panels.forEach(function (p) {
+      var match = key === 'all' || p.getAttribute('data-filter') === key;
+      if (match) shown++;
+      clearTimeout(timers.get(p));
+
+      if (reduce.matches) { p.hidden = !match; p.classList.remove('is-leaving'); return; }
+
+      if (match) {
+        if (p.hidden) {
+          p.hidden = false;
+          p.classList.add('is-leaving');   // start from the faded state...
+          p.getBoundingClientRect();       // ...commit it...
+        }
+        p.classList.remove('is-leaving');  // ...then fade in
+      } else if (!p.hidden) {
+        p.classList.add('is-leaving');
+        timers.set(p, setTimeout(function () { p.hidden = true; }, OUT_MS));
+      }
+    });
+    if (status) {
+      status.textContent = 'Showing ' + shown + ' of ' + panels.length + ' projects';
+    }
+    document.dispatchEvent(new CustomEvent('projects:filtered'));
+  }
+
+  chips.forEach(function (chip) {
+    chip.addEventListener('click', function () {
+      chips.forEach(function (c) { c.setAttribute('aria-pressed', c === chip ? 'true' : 'false'); });
+      apply(chip.getAttribute('data-filter'));
+    });
+  });
+})();
+
+// Tools marquee: pause / play button (WCAG 2.2.2). The marquee only animates when JS runs
+// and motion is allowed (css/desk.css), so this button is only shown then.
+(function () {
+  var btn = document.querySelector('.marquee-pause');
+  var box = document.querySelector('.tools');
+  if (!btn || !box) return;
+  btn.addEventListener('click', function () {
+    var paused = btn.getAttribute('aria-pressed') !== 'true';
+    btn.setAttribute('aria-pressed', paused ? 'true' : 'false');
+    box.classList.toggle('is-paused', paused);
+    var label = btn.querySelector('.pp-text');
+    if (label) label.textContent = paused ? 'play' : 'pause';
+  });
 })();
 
 // Smooth scroll (Lenis). Runs only when the visitor has NOT asked for reduced

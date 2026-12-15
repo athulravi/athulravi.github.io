@@ -916,7 +916,9 @@
 }
 
 /* =========================================================
-   Tools strip: endless marquee, soft faded edges, pauses on hover
+   Tools strip. Default (no JS, or reduced motion): a static, wrapped row.
+   With JS and motion allowed: an endless marquee with soft faded edges that pauses on
+   hover and with the pause button.
    ========================================================= */
 .tools {
   position: relative;
@@ -924,8 +926,16 @@
   text-align: center;
 }
 
+.tools-head {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  margin-bottom: 26px;
+}
+
 .tools h2 {
-  margin: 0 0 26px;
+  margin: 0;
   font: 600 11.5px/1 var(--font-body);
   letter-spacing: 0.16em;
   text-transform: uppercase;
@@ -934,23 +944,22 @@
 
 .marquee {
   overflow: hidden;
-  -webkit-mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
-  mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
+  padding-inline: var(--gutter);
 }
 
-.track {
-  display: flex;
-  width: max-content;
-}
+.track { display: block; }
 
 .tool-row {
   display: flex;
-  flex: none;
-  gap: 56px;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 20px 40px;
   margin: 0;
-  padding: 0 56px 0 0; /* the trailing gap keeps both halves exactly equal */
+  padding: 0;
   list-style: none;
 }
+
+.tool-row[aria-hidden="true"] { display: none; } /* the loop copy only exists for the marquee */
 
 .tool {
   display: flex;
@@ -989,31 +998,80 @@
   letter-spacing: 0;
 }
 
+.marquee-pause { display: none; }
+
 @media (prefers-reduced-motion: no-preference) {
-  .track { animation: tools-scroll 38s linear infinite; }
-  .marquee:hover .track { animation-play-state: paused; }
+  .js .marquee {
+    padding-inline: 0;
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
+    mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
+  }
+
+  .js .track {
+    display: flex;
+    width: max-content;
+    animation: tools-scroll 38s linear infinite;
+  }
+
+  .js .tool-row {
+    flex: none;
+    flex-wrap: nowrap;
+    gap: 56px;
+    padding: 0 56px 0 0; /* the trailing gap keeps both halves exactly equal */
+  }
+
+  .js .tool-row[aria-hidden="true"] { display: flex; }
+
+  .js .marquee:hover .track,
+  .js .tools.is-paused .track { animation-play-state: paused; }
+
   @keyframes tools-scroll { to { transform: translateX(-50%); } }
-}
 
-/* Reduced motion: a static, wrapped row (no copy, no fade) */
-@media (prefers-reduced-motion: reduce) {
-  .marquee {
-    -webkit-mask-image: none;
-    mask-image: none;
-    padding-inline: var(--gutter);
+  /* Pause / play button */
+  .js .marquee-pause {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: var(--tap);
+    padding: 0 14px 0 10px;
+    border: 0;
+    border-radius: 999px;
+    background: var(--paper);
+    color: var(--ink);
+    box-shadow: 0 0 0 1px var(--hair);
+    font: 500 12px/1 var(--font-body);
+    cursor: pointer;
   }
 
-  .track {
-    display: block;
-    width: auto;
+  .js .marquee-pause:hover { color: var(--blue); }
+
+  /* Pause bars; become a play triangle when pressed (= paused) */
+  .pp {
+    position: relative;
+    width: 12px;
+    height: 12px;
   }
 
-  .tool-row {
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 20px 40px;
-    padding: 0;
+  .pp::before,
+  .pp::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    width: 4px;
+    height: 12px;
+    border-radius: 1px;
+    background: currentColor;
   }
 
-  .tool-row[aria-hidden="true"] { display: none; }
+  .pp::before { left: 1px; }
+  .pp::after { right: 1px; }
+
+  .marquee-pause[aria-pressed="true"] .pp::before {
+    left: 2px;
+    width: 10px;
+    background: currentColor;
+    clip-path: polygon(0 0, 100% 50%, 0 100%);
+  }
+
+  .marquee-pause[aria-pressed="true"] .pp::after { display: none; }
 }

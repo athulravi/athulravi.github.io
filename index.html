@@ -32,12 +32,14 @@
   <link rel="stylesheet" href="css/base.css">
   <link rel="stylesheet" href="css/home.css">
   <link rel="stylesheet" href="css/desk.css">
+  <link rel="stylesheet" href="css/work.css">
   <link rel="stylesheet" href="css/motion.css">
   <!-- Progressive enhancement: motion styles apply only when JS runs -->
   <script>document.documentElement.classList.add('js');</script>
   <!-- Lenis (MIT): smooth scrolling. Pinned version + integrity hash. main.js only starts it when
        the visitor has not asked for reduced motion, and the site works if it fails to load. -->
   <script src="https://cdn.jsdelivr.net/npm/lenis@1.3.4/dist/lenis.min.js" integrity="sha384-FKTX0CNJ8ngN1oGMBReVu7mvjTJyjFiD5etb1NKnYxc+8eFI2O0KWnksTN+oTFcu" crossorigin="anonymous" defer></script>
+  <script src="js/projects.js" defer></script>
   <script src="js/main.js" defer></script>
 </head>
 <body id="top">
@@ -131,7 +133,11 @@
     <!-- Tools strip: the first list is the real one; the second is a decorative copy that
          makes the endless loop seamless (aria-hidden) and is hidden under reduced motion. -->
     <section class="tools" aria-labelledby="tools-title">
-      <h2 id="tools-title">Tools on my desk</h2>
+      <div class="tools-head">
+        <h2 id="tools-title">Tools on my desk</h2>
+        <!-- Shown only when the marquee moves (JS on, motion allowed): pause / play, WCAG 2.2.2 -->
+        <button type="button" class="marquee-pause" aria-pressed="false" aria-label="Pause tools scrolling"><span class="pp" aria-hidden="true"></span><span class="pp-text" aria-hidden="true">pause</span></button>
+      </div>
       <div class="marquee">
         <div class="track">
           <ul class="tool-row">
@@ -176,61 +182,130 @@
       <p class="about-quote" data-reveal>I believe good learning design isn't just about delivering information; it's about <span class="marker">making people curious enough to want to learn more</span>.</p>
     </section>
 
-    <!-- Work ("Ideas in Action"): four stacked folder-tab panels -->
-    <section id="work" class="section container work" aria-labelledby="work-title">
-      <h2 id="work-title" data-reveal>Ideas in Action</h2>
+    <!-- Work: the panels below are generated from data/projects.json (js/projects.js has the
+         template). js/projects.js rebuilds them from the JSON when JS runs; this copy is what
+         shows without JS, so keep the two in step when you edit the data. -->
+    <section id="work" class="work container" aria-labelledby="work-title">
+      <div class="work-head" data-reveal>
+        <div>
+          <span class="eyebrow">( 01 ) — Selected work</span>
+          <h2 id="work-title" class="display">Ideas <em>in action</em></h2>
+        </div>
+        <div class="filters" role="group" aria-label="Filter projects">
+        <button type="button" class="fchip" data-filter="all" aria-pressed="true">All <span class="count" aria-hidden="true">4</span><span class="visually-hidden"> (4 projects)</span></button>
+        <button type="button" class="fchip" data-filter="elearning" aria-pressed="false">eLearning</button>
+        <button type="button" class="fchip" data-filter="analytics" aria-pressed="false">Analytics</button>
+        <button type="button" class="fchip" data-filter="enterprise" aria-pressed="false">Enterprise systems</button>
+        <button type="button" class="fchip" data-filter="storyboards" aria-pressed="false">Storyboards</button>
+        </div>
+      </div>
+      <p class="visually-hidden" id="filter-status" role="status"></p>
 
-      <!-- Projects 01-04: folder-tab panels (sticky stacking in css/motion.css) -->
       <div class="panel-stack">
-        <article class="panel panel--navy" aria-labelledby="p01-title" data-reveal>
-          <p class="folder-tab">Project 01</p>
+        <article class="panel panel--audit" data-filter="analytics" aria-labelledby="p01-title" data-reveal>
+          <p class="folder-tab" aria-hidden="true">Project 01</p>
           <div class="panel-body">
             <div class="panel-text">
-              <p class="status"><span class="pill"><span class="visually-hidden">Status: </span>Complete</span></p>
-              <h3 id="p01-title">Engagement and pacing audit</h3>
-              <p class="panel-desc">Interactive dashboard on an open dataset of 829 learners across 8 courses.</p>
-              <p class="panel-cta"><a href="projects/engagement-audit/index.html">View project<span class="visually-hidden">: Engagement and pacing audit</span> <span aria-hidden="true">&rarr;</span></a></p>
+              <span class="num">No. 01</span>
+              <p class="label">Learning analytics</p>
+              <h3 id="p01-title">Engagement &amp; pacing <em>audit</em></h3>
+              <p class="panel-desc">Do learners actually keep up? An interactive audit of real xAPI activity that turns five questions into five decisions a course team can act on.</p>
+              <dl class="facts" style="--n:4">
+                <div><dt>For</dt><dd>L&amp;D leads</dd></div>
+                <div><dt>Data</dt><dd>829 learners</dd></div>
+                <div><dt>Role</dt><dd>Analyst &amp; designer</dd></div>
+                <div><dt>Year</dt><dd>2026</dd></div>
+              </dl>
+              <ul class="feats">
+                <li>306,741 xAPI statements cleaned and modelled</li>
+                <li>Question-led explorer with filters and data tables</li>
+                <li>Decision board linking each finding to an action</li>
+              </ul>
+              <p class="actions">
+                <a class="btn" href="projects/engagement-audit/">Open dashboard <span aria-hidden="true">↗</span><span class="visually-hidden">: Engagement &amp; pacing audit</span></a>
+              </p>
+              <ul class="tags">
+                <li class="tag">xAPI</li>
+                <li class="tag">Learning analytics</li>
+                <li class="tag">Data storytelling</li>
+              </ul>
             </div>
-            <div class="shot-frame"><img class="shot" src="assets/thumbs/engagement-audit.jpg" alt="Screenshot of the Engagement and pacing audit dashboard" width="1200" height="675" loading="lazy" decoding="async"></div>
+            <div class="shot-frame"><div class="shot-clip"><img class="shot" src="assets/thumbs/engagement-audit.jpg" alt="Screenshot of the Engagement and pacing audit dashboard" width="1200" height="675" loading="lazy" decoding="async"></div></div>
           </div>
         </article>
-
-        <article class="panel panel--blue" aria-labelledby="p02-title" data-reveal>
-          <p class="folder-tab">Project 02</p>
+        <article class="panel panel--erp" data-filter="enterprise" aria-labelledby="p02-title" data-reveal>
+          <p class="folder-tab" aria-hidden="true">Project 02</p>
           <div class="panel-body">
             <div class="panel-text">
-              <p class="status"><span class="pill"><span class="visually-hidden">Status: </span>Demonstration</span></p>
-              <h3 id="p02-title">ERP go-live enablement kit</h3>
-              <p class="panel-desc">Fictional rollout to six sales coordinators: task analysis, plan, guide, simulation, readiness check.</p>
-              <p class="panel-cta"><a href="projects/erp-kit/index.html">View project<span class="visually-hidden">: ERP go-live enablement kit</span> <span aria-hidden="true">&rarr;</span></a></p>
+              <span class="num">No. 02</span>
+              <p class="label">Enterprise systems</p>
+              <h3 id="p02-title">ERP go-live <em>enablement</em> kit</h3>
+              <p class="panel-desc">A fictional rollout for six sales coordinators: task analysis, plan, quick guide, simulation, readiness check.</p>
+              <dl class="facts" style="--n:4">
+                <div><dt>For</dt><dd>Sales coordinators</dd></div>
+                <div><dt>Scope</dt><dd>Order-to-cash</dd></div>
+                <div><dt>Role</dt><dd>Training lead</dd></div>
+                <div><dt>Note</dt><dd>Fictional scenario</dd></div>
+              </dl>
+              <p class="actions">
+                <a class="btn" href="projects/erp-kit/">Open kit <span aria-hidden="true">↗</span><span class="visually-hidden">: ERP go-live enablement kit</span></a>
+              </p>
+              <ul class="tags">
+                <li class="tag">Task analysis</li>
+                <li class="tag">Simulation</li>
+                <li class="tag">Fictional scenario</li>
+              </ul>
             </div>
-            <div class="shot-frame"><img class="shot" src="assets/thumbs/erp-kit.jpg" alt="Screenshot of the ERP go-live enablement kit" width="1200" height="675" loading="lazy" decoding="async"></div>
+            <div class="shot-frame"><div class="shot-clip"><img class="shot" src="assets/thumbs/erp-kit.jpg" alt="Screenshot of the ERP go-live enablement kit" width="1200" height="675" loading="lazy" decoding="async"></div></div>
           </div>
         </article>
-
-        <article class="panel panel--yellow" aria-labelledby="p03-title" data-reveal>
-          <p class="folder-tab">Project 03</p>
+        <article class="panel panel--rise" data-filter="elearning" aria-labelledby="p03-title" data-reveal>
+          <p class="folder-tab" aria-hidden="true">Project 03</p>
           <div class="panel-body">
             <div class="panel-text">
-              <p class="status"><span class="pill"><span class="visually-hidden">Status: </span>Complete</span></p>
-              <h3 id="p03-title">Healthcare module in Rise 360</h3>
-              <p class="panel-desc">Accessible module built to WCAG standards with a brand-guideline palette.</p>
-              <p class="panel-cta"><a href="https://athulravi.github.io/Articulate-demo/">View project<span class="visually-hidden">: Healthcare module in Rise 360</span> <span aria-hidden="true">&rarr;</span></a></p>
+              <span class="num">No. 03</span>
+              <p class="label">eLearning · Rise 360</p>
+              <h3 id="p03-title">Dementia care: <em>communication</em> strategies</h3>
+              <p class="panel-desc">An accessible module that helps care staff connect with residents living with dementia.</p>
+              <dl class="facts" style="--n:4">
+                <div><dt>For</dt><dd>Care staff</dd></div>
+                <div><dt>Role</dt><dd>ID &amp; developer</dd></div>
+                <div><dt>Standard</dt><dd>WCAG 2.2</dd></div>
+                <div><dt>Tool</dt><dd>Rise 360</dd></div>
+              </dl>
+              <p class="actions">
+                <a class="btn" href="https://athulravi.github.io/Articulate-demo/">Launch module <span aria-hidden="true">↗</span><span class="visually-hidden">: Dementia care: communication strategies</span></a>
+              </p>
+              <ul class="tags">
+                <li class="tag">Rise 360</li>
+                <li class="tag">Healthcare</li>
+                <li class="tag">Accessibility</li>
+              </ul>
             </div>
-            <div class="shot-frame"><img class="shot shot--wide" src="assets/thumbs/healthcare-rise.jpg" alt="Screenshot of the Healthcare module in Rise 360" width="1200" height="520" loading="lazy" decoding="async"></div>
+            <div class="shot-frame"><div class="shot-clip"><img class="shot shot--wide" src="assets/thumbs/healthcare-rise.jpg" alt="Screenshot of the Dementia care module in Rise 360" width="1200" height="520" loading="lazy" decoding="async"></div></div>
           </div>
         </article>
-
-        <article class="panel panel--ink" aria-labelledby="p04-title" data-reveal>
-          <p class="folder-tab">Project 04</p>
+        <article class="panel panel--story" data-filter="storyboards" aria-labelledby="p04-title" data-reveal>
+          <p class="folder-tab" aria-hidden="true">Project 04</p>
           <div class="panel-body">
             <div class="panel-text">
-              <p class="status"><span class="pill">Document</span> <span class="pill"><span class="visually-hidden">Status: </span>Demo</span></p>
-              <h3 id="p04-title">Healthcare visual storyboard</h3>
-              <p class="panel-desc">20-slide demo; full version on request.</p>
-              <p class="panel-cta"><a href="documents/healthcare-storyboard-demo.pdf">View document<span class="visually-hidden">: Healthcare visual storyboard (PDF)</span> <span aria-hidden="true">&rarr;</span></a></p>
+              <span class="num">No. 04</span>
+              <p class="label">Storyboards</p>
+              <h3 id="p04-title">Preceptor refresher <em>storyboard</em></h3>
+              <dl class="facts" style="--n:3">
+                <div><dt>For</dt><dd>Nurse preceptors</dd></div>
+                <div><dt>Role</dt><dd>Storyboard developer</dd></div>
+                <div><dt>Format</dt><dd>20-slide demo, full version on request</dd></div>
+              </dl>
+              <p class="actions">
+                <a class="btn" href="documents/healthcare-storyboard-demo.pdf">View storyboard <span aria-hidden="true">↗</span><span class="visually-hidden">: Preceptor refresher storyboard</span></a>
+              </p>
+              <ul class="tags">
+                <li class="tag">Storyboarding</li>
+                <li class="tag">Healthcare</li>
+              </ul>
             </div>
-            <div class="shot-frame"><img class="shot" src="assets/thumbs/healthcare-storyboard.jpg" alt="Preview of the Healthcare visual storyboard" width="582" height="444" loading="lazy" decoding="async"></div>
+            <div class="shot-frame"><div class="shot-clip"><img class="shot" src="assets/thumbs/healthcare-storyboard.jpg" alt="Preview of the Preceptor refresher storyboard" width="582" height="444" loading="lazy" decoding="async"></div></div>
           </div>
         </article>
       </div>
