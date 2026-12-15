@@ -363,6 +363,114 @@
   if (system.addEventListener) system.addEventListener('change', onSystem);
 })();
 
+// Hint arrow: a pencil arrow that curls up from the end of "psst, everything here is
+// draggable" and points at the first draggable object above it that is visible and has a
+// clear path: the folders on wide screens; the polaroid, then the sketch sheet, where the
+// folders are hidden. Each candidate path
+// is checked against the headline, lede, kicker and buttons; one that would cross them is
+// skipped, and if none is clear the arrow is simply not drawn.
+(function () {
+  var desk = document.getElementById('desk');
+  var hint = desk && desk.querySelector('.hint');
+  var svg = desk && desk.querySelector('.hint-arrow');
+  if (!hint || !svg) return;
+  var path = svg.querySelector('path');
+  var textEl = hint.querySelector('.hint-text');
+  var candidates = ['.o-folders', '.o-polaroid', '.o-sheet']; // in order of preference
+
+  function shown(el) {
+    var cs = getComputedStyle(el);
+    return cs.display !== 'none' && el.getBoundingClientRect().width > 0;
+  }
+
+  function bez(p, t) {
+    var u = 1 - t;
+    return {
+      x: u * u * u * p[0].x + 3 * u * u * t * p[1].x + 3 * u * t * t * p[2].x + t * t * t * p[3].x,
+      y: u * u * u * p[0].y + 3 * u * u * t * p[1].y + 3 * u * t * t * p[2].y + t * t * t * p[3].y
+    };
+  }
+
+  function hits(p, rects) {
+    for (var i = 0; i <= 40; i++) {
+      var q = bez(p, i / 40);
+      for (var k = 0; k < rects.length; k++) {
+        var r = rects[k];
+        if (q.x > r.left - 10 && q.x < r.right + 10 && q.y > r.top - 10 && q.y < r.bottom + 10) return true;
+      }
+    }
+    return false;
+  }
+
+  function draw() {
+    hint.classList.remove('hint--aimed');
+    hint.classList.add('hint--none'); // no clear path: no arrow at all (never point at the text)
+    path.setAttribute('d', '');
+    if (!shown(hint)) return;
+
+    var d = svg.getBoundingClientRect(); // all coordinates are relative to the arrow's own svg
+    var t = textEl.getBoundingClientRect();
+    var S = { x: t.right + 8 - d.left, y: t.top + t.height * 0.35 - d.top };
+
+    var avoid = [];
+    // Text blocks can be much wider than their words, so measure the actual lines of text
+    desk.querySelectorAll('.hero-copy h1, .hero-copy .lede, .hero-copy .kicker, .hero-copy .btn').forEach(function (el) {
+      var range = document.createRange();
+      range.selectNodeContents(el);
+      var rs = el.classList.contains('btn') ? [el.getBoundingClientRect()] : range.getClientRects();
+      for (var i = 0; i < rs.length; i++) {
+        var r = rs[i];
+        if (r.width < 2) continue;
+        avoid.push({ left: r.left - d.left, right: r.right - d.left, top: r.top - d.top, bottom: r.bottom - d.top });
+      }
+    });
+
+    var options = [];
+    candidates.forEach(function (sel) {
+      var el = desk.querySelector(sel);
+      if (!el || !shown(el)) return;
+      var r = el.getBoundingClientRect();
+      var box = { left: r.left - d.left, right: r.right - d.left, top: r.top - d.top, bottom: r.bottom - d.top };
+      if (box.bottom > S.y - 40) return; // only things above the hint
+      // Aim at the bottom edge, as close to straight above the arrow start as the box allows
+      var tx = Math.min(Math.max(S.x - 30, box.left + 14), box.right - 14);
+      var T = { x: tx, y: box.bottom + 24 };
+      options.push({ T: T, dist: Math.hypot(T.x - S.x, T.y - S.y) });
+    });
+
+    for (var i = 0; i < options.length; i++) {
+      var T = options[i].T, dy = S.y - T.y, dx = T.x - S.x;
+      // starts going up, bends toward the target, arrives heading along the last stretch
+      // Try a gentle curl first, then curls that lean toward the target sooner.
+      var P = null, leans = [0.05, 0.4, 0.75, 1];
+      for (var k = 0; k < leans.length && !P; k++) {
+        var cand = [S, { x: S.x + dx * leans[k], y: S.y - dy * 0.5 }, { x: T.x - dx * 0.1, y: T.y + dy * 0.35 }, T];
+        if (!hits(cand, avoid)) P = cand;
+      }
+      if (!P) continue;
+      var a = Math.atan2(T.y - P[2].y, T.x - P[2].x), L = 11, sp = 0.5;
+      var h1 = { x: T.x - L * Math.cos(a - sp), y: T.y - L * Math.sin(a - sp) };
+      var h2 = { x: T.x - L * Math.cos(a + sp), y: T.y - L * Math.sin(a + sp) };
+      path.setAttribute('d', 'M' + S.x.toFixed(1) + ' ' + S.y.toFixed(1) +
+        ' C' + P[1].x.toFixed(1) + ' ' + P[1].y.toFixed(1) + ' ' + P[2].x.toFixed(1) + ' ' + P[2].y.toFixed(1) + ' ' + T.x.toFixed(1) + ' ' + T.y.toFixed(1) +
+        ' M' + h1.x.toFixed(1) + ' ' + h1.y.toFixed(1) + ' L' + T.x.toFixed(1) + ' ' + T.y.toFixed(1) + ' L' + h2.x.toFixed(1) + ' ' + h2.y.toFixed(1));
+      hint.classList.add('hint--aimed');
+      hint.classList.remove('hint--none');
+      return;
+    }
+  }
+
+  var timer;
+  function later() { clearTimeout(timer); timer = setTimeout(draw, 120); }
+  window.addEventListener('resize', later);
+  window.addEventListener('load', later);
+  var tidy = document.getElementById('tidy-toggle');
+  if (tidy) tidy.addEventListener('click', function () { setTimeout(draw, 900); });
+  desk.addEventListener('pointerup', function () { setTimeout(draw, 150); }); // after an object is dropped somewhere else
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(later);
+  draw();
+})();
+
 // Work filter chips: aria-pressed buttons. Panels that don't match fade out and are then
 // hidden; matching ones are un-hidden and fade in. Under reduced motion it is instant.
 (function () {

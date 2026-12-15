@@ -597,6 +597,25 @@
   pointer-events: none;
 }
 
+/* Aimed arrow (js/main.js draws it from the end of the hint text to the nearest draggable
+   object above it). It lies over the whole desk and never takes clicks. */
+.hint-arrow {
+  position: absolute;
+  inset: 0;
+  z-index: 7;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  color: var(--ink-2);
+  pointer-events: none;
+  display: none;
+}
+
+.hint--aimed .hint-fallback,
+.hint--none .hint-fallback { display: none; }
+.hint--aimed ~ .hint-arrow { display: block; }
+.hint-fallback { color: var(--ink-2); align-self: flex-start; margin-top: -14px; }
+
 /* Grid + tidy buttons (real buttons: keyboard reachable) */
 .desk-ui {
   position: absolute;
@@ -762,7 +781,8 @@
   .ring,
   .cursor,
   .hint,
-  .desk-ui { display: none; }
+  .hint-arrow,
+  .desk-ui { display: none !important; }
 
   .obj {
     position: relative !important;
