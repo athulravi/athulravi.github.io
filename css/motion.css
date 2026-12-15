@@ -26,15 +26,27 @@
   }
 
   /* =======================================================
-     3b. Work: panels 01-04 stack on scroll. Each panel sticks at its own --stick offset
-     (js/main.js: just under the floating header, or higher up if the panel is taller than
-     the window, so its bottom is always reachable). .stack-on is set by the script on
-     wide screens only (not phones). The sideways tab stagger keeps earlier tabs visible.
+     3b. Work: panels 01-04 stack on scroll. Every panel sticks at the same --stack-top (just
+     below the floating header chips, measured by js/main.js), so all four tabs sit in one
+     row. .stack-on is set by the script on wide screens only (not phones), and only when
+     the panels fit the window. The sideways tab stagger keeps earlier tabs visible.
      ======================================================= */
   .stack-on .panel-stack .panel {
     position: sticky;
-    top: var(--stick, var(--sticky-top));
+    top: var(--stack-top, var(--sticky-top));
+    margin-bottom: 0;
+    min-height: var(--panel-h);
+    display: flex;
+    flex-direction: column;
   }
+
+  .stack-on .panel-stack {
+    display: grid;
+    row-gap: var(--space-5);
+    margin-bottom: var(--space-5);
+  }
+
+  .stack-on .panel .panel-body { flex: 1; align-content: center; }
 
   /* each later panel slides over the ones before */
   .stack-on .panel-stack .panel:nth-child(1) { z-index: 1; }

@@ -1,36 +1,65 @@
 // Shared script. The site must work fully without this file.
 
-// Work panels: each panel is position: sticky and slides over the one before it, with the
-// earlier tabs peeking out (css/motion.css). This script gives every panel its own sticky
-// offset, so stacking works at any window height:
-//   top = min(header + tab room, window height - panel height - 16px)
-// A panel that fits sticks just under the header. A panel taller than the window scrolls
-// until its bottom is visible, then sticks there while the next one slides over it.
-// Switched off on phones (under 761px wide) and under reduced motion.
+// Work panels: every panel is position: sticky and slides over the one before it, with the
+// earlier tabs peeking out (css/motion.css). This script:
+//   1. measures the floating header and sets --stack-top just below its chips, so every
+//      panel sticks at the same height and nothing hides behind the logo chip or nav pill;
+//   2. picks the lightest size tier (.fit-1 to .fit-3 on .panel-stack, css/work.css) in
+//      which the tallest panel fits between that line and the bottom of the window;
+//   3. only if even the smallest tier does not fit (a very short window) leaves the panels
+//      as a normal scrolling list, so content is never cut off.
+// Off on phones (under 761px wide) and under reduced motion.
 (function () {
-  if (!document.querySelector('.panel-stack .panel')) return;
+  var stack = document.querySelector('.panel-stack');
+  if (!stack || !stack.querySelector('.panel')) return;
 
   var root = document.documentElement;
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
   var wide = window.matchMedia('(min-width: 47.5625rem)');
-  var GAP = 16;
+  var GAP = 12;    // space between the header chips and the stuck panel
+  var BOTTOM = 16; // space kept below the stuck panel
+  var TIERS = ['', 'fit-1', 'fit-2', 'fit-3'];
 
-  function px(name) {
-    return parseFloat(getComputedStyle(root).getPropertyValue(name)) || 0;
+  function headerBottom() {
+    var low = 0;
+    document.querySelectorAll('.top .chip-card').forEach(function (c) {
+      if (c.offsetParent === null && getComputedStyle(c).position !== 'fixed') return;
+      var r = c.getBoundingClientRect();
+      if (r.height) low = Math.max(low, r.bottom);
+    });
+    return low || 84;
+  }
+
+  function tallest() {
+    var t = 0;
+    stack.querySelectorAll('.panel:not([hidden])').forEach(function (p) { t = Math.max(t, p.offsetHeight); });
+    return t;
+  }
+
+  function setTier(n) {
+    TIERS.forEach(function (c, i) { if (c) stack.classList.toggle(c, i === n); });
   }
 
   function layout() {
-    var panels = document.querySelectorAll('.panel-stack .panel');
-    var on = wide.matches && !reduce.matches;
-    root.classList.toggle('stack-on', on);
+    var allowed = wide.matches && !reduce.matches;
+    setTier(0);
+    root.classList.remove('stack-on');
+    if (!allowed) return;
 
-    var base = px('--dock-h') + GAP; // header + room for the folder tab (the panel box includes its tab)
-    panels.forEach(function (p) {
-      if (!on) { p.style.removeProperty('--stick'); return; }
-      if (p.hidden) return; // measured again when it comes back
-      var top = Math.min(base, window.innerHeight - p.offsetHeight - GAP);
-      p.style.setProperty('--stick', Math.round(top) + 'px');
-    });
+    var top = Math.ceil(headerBottom()) + GAP;
+    var avail = window.innerHeight - top - BOTTOM;
+    root.style.setProperty('--stack-top', top + 'px');
+
+    for (var n = 0; n < TIERS.length; n++) {
+      setTier(n);
+      var t = tallest();
+      if (t <= avail) {
+        root.style.setProperty('--panel-h', t + 'px'); // equal heights: earlier panels never peek out below the top one
+        root.classList.add('stack-on');
+        return;
+      }
+    }
+    setTier(TIERS.length - 1); // does not fit: normal flow, smallest size
   }
 
   window.addEventListener('resize', layout);

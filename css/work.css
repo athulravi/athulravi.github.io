@@ -408,29 +408,51 @@
 
 .panel-stack:empty { display: none; }
 
-/* ---------- Short windows (under 800px tall): tighter panels so they stack cleanly ---------- */
-@media (min-width: 47.5625rem) and (max-height: 799px) {
-  .panel-body {
-    grid-template-columns: 1.35fr 1fr;
-    gap: 32px;
-    padding: 26px 34px 28px;
-  }
+/* ---------- Fit tiers: js/main.js picks the lightest tier whose tallest panel fits the window
+   below the header (it adds .fit-1 / .fit-2 / .fit-3 to .panel-stack). Everything scales
+   down; nothing is hidden or cut off. ---------- */
+@media (min-width: 47.5625rem) {
+  .fit-1 .panel-body { gap: 32px; padding: 30px 38px 32px; }
+  .fit-1 .label { margin: 10px 0 12px; padding-bottom: 7px; }
+  .fit-1 .panel-text h3 { margin-bottom: 10px; }
+  .fit-1 .facts { margin: 16px 0; }
+  .fit-1 .feats { margin-bottom: 16px; }
+  .fit-1 .feats li { margin: 5px 0; }
+  .fit-1 .panel-text .actions { margin: 16px 0 14px; }
 
-  .num { font-size: 16px; }
-  .label { margin: 10px 0 12px; padding-bottom: 7px; }
-  .panel-text h3 { margin-bottom: 8px; font-size: clamp(1.5rem, 2.6vw, 2.1rem); }
-  .panel-desc { font-size: 15px; line-height: 1.45; }
+  .fit-2 .panel-body { grid-template-columns: 1.4fr 1fr; gap: 28px; padding: 22px 30px 24px; }
+  .fit-2 .num { font-size: 16px; }
+  .fit-2 .label { margin: 8px 0 10px; padding-bottom: 6px; }
+  .fit-2 .panel-text h3 { margin-bottom: 8px; font-size: clamp(1.5rem, 2.4vw, 2rem); }
+  .fit-2 .panel-desc { font-size: 14.5px; line-height: 1.4; }
+  .fit-2 .facts { margin: 12px 0; }
+  .fit-2 .facts > div { padding-block: 8px; }
+  .fit-2 .facts dt { margin-bottom: 5px; }
+  .fit-2 .facts dd { font-size: 13px; }
+  .fit-2 .feats { margin-bottom: 12px; font-size: 14px; line-height: 1.35; }
+  .fit-2 .feats li { margin: 4px 0; }
+  .fit-2 .feats li::before { margin-top: 3px; }
+  .fit-2 .panel-text .actions { margin: 12px 0 12px; }
+  .fit-2 .actions .btn { min-height: 38px; }
+  .fit-2 .tag { padding: 5px 10px; }
+  .fit-2 .shot-frame { width: 86%; justify-self: center; padding: 8px; }
 
-  .facts { margin: 14px 0; }
-  .facts > div { padding-block: 9px; }
-  .facts dt { margin-bottom: 5px; }
-  .facts dd { font-size: 13px; }
-
-  .feats { margin-bottom: 14px; font-size: 14px; }
-  .feats li { margin: 4px 0; }
-
-  .panel-text .actions { margin: 14px 0 14px; }
-  .actions .btn { min-height: 40px; }
-
-  .shot-frame { width: 88%; justify-self: center; padding: 8px; }
+  .fit-3 .panel-body { grid-template-columns: 1.6fr 1fr; gap: 22px; padding: 16px 24px 18px; }
+  .fit-3 .num { display: inline-block; margin-right: 12px; font-size: 14px; }
+  .fit-3 .label { margin: 0 0 8px; padding-bottom: 5px; font-size: 10px; }
+  .fit-3 .panel-text h3 { margin-bottom: 6px; font-size: clamp(1.3rem, 2.1vw, 1.7rem); }
+  .fit-3 .panel-desc { font-size: 13.5px; line-height: 1.35; }
+  .fit-3 .facts { margin: 8px 0; }
+  .fit-3 .facts > div { padding-block: 6px; }
+  .fit-3 .facts dt { margin-bottom: 3px; font-size: 9.5px; }
+  .fit-3 .facts dd { font-size: 12.5px; }
+  .fit-3 .feats { margin-bottom: 8px; font-size: 13px; line-height: 1.3; }
+  .fit-3 .feats li { margin: 2px 0; }
+  .fit-3 .feats li::before { width: 12px; height: 12px; margin-top: 2px; }
+  .fit-3 .panel-text .actions { margin: 8px 0 8px; }
+  .fit-3 .actions .btn { min-height: 34px; padding: 0 14px; font-size: 13px; }
+  .fit-3 .tag { padding: 4px 9px; font-size: 11px; }
+  .fit-3 .shot-frame { width: 78%; justify-self: center; padding: 6px; }
+  .fit-3 .shot-frame::before,
+  .fit-3 .shot-frame::after { width: 3.5rem; height: 1rem; }
 }
