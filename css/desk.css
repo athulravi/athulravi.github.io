@@ -192,7 +192,11 @@
   margin-top: -60px;
 }
 
-@media (max-width: 62.4375rem) {  /* under 1000px: labels would crowd the content */
+/* Header: drop pieces before the chips can run into each other */
+@media (max-width: 63.9375rem) { .clock { display: none; } }  /* under 1024px */
+@media (max-width: 54.9375rem) { .ticker { display: none; } } /* under 880px */
+
+@media (max-width: 74.9375rem) {  /* under 1200px: labels would crowd the content */
   .side { display: none; }
 }
 
@@ -222,10 +226,7 @@
   width: min(980px, 80vw);
   z-index: 5;
   text-align: center;
-  pointer-events: none; /* objects under the text stay draggable */
 }
-
-.hero-copy a { pointer-events: auto; }
 
 .kicker {
   display: inline-flex;
@@ -312,6 +313,22 @@
 }
 
 /* ---------- Desk objects (decorative) ---------- */
+/* Where each object lies. JS only ever sets --x/--y/--r inline (drag, tidy), so the
+   breakpoint rules below can move the home positions without fighting it. */
+.obj {
+  left: var(--x);
+  top: var(--y);
+  rotate: var(--r, 0deg);
+}
+
+.o-polaroid.obj { --x: 13%; --y: 17%; --r: -6deg; }
+.o-folders      { --x: 4.2%; --y: 55%; }
+.o-audit        { --x: 75%; --y: 11%; --r: 3deg; }
+.o-sticky.obj   { --x: 80%; --y: 52%; --r: 4deg; }
+.o-rise         { --x: 20%; --y: 70%; --r: -2deg; }
+.o-card         { --x: 60%; --y: 71%; --r: 2.5deg; }
+.o-stamp.obj    { --x: 64%; --y: 14%; --r: -8deg; }
+
 .obj {
   position: absolute;
   z-index: 4;
@@ -529,6 +546,8 @@
 /* The wandering "Athul" cursor tag */
 .cursor {
   position: absolute;
+  left: calc(100% - 190px); /* in the gap between the audit window and the sticky note */
+  top: 37%;
   z-index: 6;
   display: flex;
   align-items: flex-start;
@@ -663,6 +682,42 @@
     35%      { transform: translate(40px, -18px); }
     70%      { transform: translate(-14px, 22px); }
   }
+}
+
+/* Laptop widths (1200-1599px): same seven objects, a little smaller and pushed to the
+   edges so none touches the headline, lede or buttons. */
+@media (min-width: 75rem) and (max-width: 99.9375rem) {
+  .o-polaroid.obj { --x: 3%; --y: 15%; --r: -6deg; width: 150px; }
+  .o-folders      { --x: 3.5%; --y: 52%; }
+  .o-audit        { --x: calc(100% - 290px); --y: 12%; width: 250px; }
+  .o-sticky.obj   { --x: calc(100% - 230px); --y: 45%; }
+  .o-rise         { --x: 3%; --y: 74%; width: 240px; }
+  .o-card         { --x: 68%; --y: 68%; width: 200px; }
+  .o-stamp.obj    { --x: 64%; --y: 14%; }
+  .hint { left: 40px; }
+  .desk-ui { right: 40px; }
+}
+
+/* Mid widths (761-1199px): only polaroid, audit window and sticky note, small, tucked into
+   the corners clear of the headline, lede and buttons. */
+@media (min-width: 47.5625rem) and (max-width: 74.9375rem) {
+  .o-folders,
+  .o-rise,
+  .o-card,
+  .o-stamp.obj,
+  .cursor { display: none; }
+
+  .o-polaroid.obj { --x: 24px; --y: 104px; --r: -5deg; width: 130px; padding: 8px 8px 30px; }
+  .o-polaroid.obj figcaption { font-size: 16px; bottom: 6px; }
+  .o-polaroid.obj .tape { width: 56px; height: 18px; margin-left: -28px; top: -8px; }
+
+  .o-audit { --x: calc(100% - 244px); --y: 104px; width: 220px; }
+
+  .o-sticky.obj { --x: calc(100% - 180px); --y: calc(100% - 270px); width: 156px; height: 146px; padding: 16px 14px; font-size: 24px; }
+  .o-sticky.obj small { margin-top: 12px; }
+
+  .hint { left: 24px; bottom: 36px; }
+  .desk-ui { right: 24px; bottom: 32px; }
 }
 
 /* Phone: headline first, then the polaroid with the sticky note overlapping.

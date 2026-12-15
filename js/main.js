@@ -204,9 +204,9 @@
   var wide = window.matchMedia('(min-width: 47.5625rem)'); // phone layout below 761px
   var z = 10;
 
-  // Remember where each object starts so "mess it up" can put it back
+  // Positions live in CSS (--x, --y, --r). Dragging and tidying only set those three
+  // inline; removing them sends an object back to its home place for the current width.
   objs.forEach(function (o) {
-    o.dataset.home = o.style.left + ',' + o.style.top + ',' + (o.style.rotate || '0deg');
 
     o.addEventListener('pointerdown', function (e) {
       if (!wide.matches || e.pointerType === 'touch' || e.button !== 0) return;
@@ -222,8 +222,8 @@
         // keep each object at least partly on the desk
         var x = Math.min(Math.max((ox + ev.clientX - sx) / r.width * 100, -4), 96);
         var y = Math.min(Math.max((oy + ev.clientY - sy) / r.height * 100, 0), 94);
-        o.style.left = x + '%';
-        o.style.top = y + '%';
+        o.style.setProperty('--x', x + '%');
+        o.style.setProperty('--y', y + '%');
       }
       function up() {
         o.classList.remove('dragging');
@@ -244,17 +244,22 @@
     tidyBtn.addEventListener('click', function () {
       tidy = !tidy;
       tidyBtn.textContent = tidy ? 'mess it up' : 'tidy up';
+      var full = window.matchMedia('(min-width: 75rem)').matches; // all seven objects shown
       objs.forEach(function (o) {
         if (tidy) {
-          var t = o.dataset.tidy.split(',');
-          o.style.left = t[0];
-          o.style.top = t[1];
-          o.style.rotate = '0deg';
+          if (full) {
+            var t = o.dataset.tidy.split(',');
+            o.style.setProperty('--x', t[0]);
+            o.style.setProperty('--y', t[1]);
+          } else {
+            o.style.removeProperty('--x'); // mid widths: three objects, just straighten them
+            o.style.removeProperty('--y');
+          }
+          o.style.setProperty('--r', '0deg');
         } else {
-          var h = o.dataset.home.split(',');
-          o.style.left = h[0];
-          o.style.top = h[1];
-          o.style.rotate = h[2];
+          o.style.removeProperty('--x'); // back to the home place set in css/desk.css
+          o.style.removeProperty('--y');
+          o.style.removeProperty('--r');
         }
       });
     });
