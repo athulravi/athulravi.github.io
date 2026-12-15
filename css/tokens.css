@@ -35,6 +35,11 @@
   --lh-body: 1.6;
   --lh-tight: 1.1;
 
+  /* Letter-spacing scale (see base.css) */
+  --track-lg: -0.05em;    /* 56px and up */
+  --track-md: -0.035em;   /* 32 to 56px */
+  --track-sm: -0.02em;    /* below 32px; also the tightest allowed for serif */
+
   /* Spacing */
   --space-1: 0.25rem;
   --space-2: 0.5rem;
