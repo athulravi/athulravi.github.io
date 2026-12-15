@@ -69,7 +69,7 @@
   --grid-tile: 768px;     /* assets/grid.svg tile size */
 
   /* ---- Legacy bridge ----------------------------------------------------
-     home.css / motion.css still hold the OLD page (dock, masthead, panels).
+     home.css / motion.css still hold the OLD page (About + Work panels).
      These aliases keep it readable until Stages 2-6 replace it. Delete them
      as each old block goes. */
   --line: var(--hair);
@@ -82,7 +82,7 @@
   --rule-offset: 0px;
   --sheet-max: 1100px;
   --frame: 16px;
-  --dock-h: 56px;
+  --dock-h: 84px;       /* height reserved for the floating header */
   --sticky-top: calc(var(--dock-h) + 16px);
   --font-quote: var(--font-serif);
 }
@@ -91,6 +91,5 @@
   :root {
     --gutter: 2rem;
     --frame: 32px;
-    --dock-h: 72px;
   }
 }

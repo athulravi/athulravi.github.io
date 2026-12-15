@@ -31,6 +31,7 @@
   <link rel="stylesheet" href="css/tokens.css">
   <link rel="stylesheet" href="css/base.css">
   <link rel="stylesheet" href="css/home.css">
+  <link rel="stylesheet" href="css/desk.css">
   <link rel="stylesheet" href="css/motion.css">
   <!-- Progressive enhancement: motion styles apply only when JS runs -->
   <script>document.documentElement.classList.add('js');</script>
@@ -39,49 +40,42 @@
   <script src="https://cdn.jsdelivr.net/npm/lenis@1.3.4/dist/lenis.min.js" integrity="sha384-FKTX0CNJ8ngN1oGMBReVu7mvjTJyjFiD5etb1NKnYxc+8eFI2O0KWnksTN+oTFcu" crossorigin="anonymous" defer></script>
   <script src="js/main.js" defer></script>
 </head>
-<body>
-  <!-- Dock: slim top strip with a one-line copy of the hero mark at the right.
-       Purely visual (aria-hidden; the h1 below is the only heading). Shown only
-       once js/main.js adds .dock-ready; the hero morphs into it on scroll. -->
-  <div class="dock" aria-hidden="true">
-    <div class="dock-inner container">
-      <p class="dock-mark">
-        <span class="dock-kicker">Instructional design</span>
-        <span class="dock-by">by</span>
-        <span class="dock-name-box">
-          <span class="dock-name">ATHUL</span>
-          <svg class="hand-box" focusable="false" viewBox="0 0 400 120" preserveAspectRatio="none">
-            <path d="M6 9 C 90 4, 220 12, 394 6 C 397 40, 391 82, 395 113 C 262 118, 120 111, 5 115 C 2 80, 9 44, 6 9 Z"/>
-            <path d="M11 5 C 120 10, 282 2, 391 11 C 389 46, 398 86, 390 116 C 248 111, 108 119, 9 110 C 6 74, 3 38, 11 5"/>
-          </svg>
-        </span>
-      </p>
-    </div>
-  </div>
+<body id="top">
+  <a class="skip-link" href="#main">Skip to main content</a>
 
-  <!-- Masthead: the big hero title. It scrolls normally; on scroll it shrinks,
-       glides to the top-right and cross-fades into the dock mark (css/motion.css). -->
-  <header class="masthead">
-    <div class="masthead-inner container">
-      <h1 id="hero-title" class="hero-title">
-        <span class="hero-kicker">Instructional design</span>
-        <span class="hero-by tilt">by</span>
-        <span class="name-box">
-          <span class="hero-name" aria-hidden="true">ATHUL</span>
-          <span class="visually-hidden">Athul Nath P</span>
-          <svg class="hand-box" aria-hidden="true" focusable="false" viewBox="0 0 400 120" preserveAspectRatio="none">
-            <path d="M6 9 C 90 4, 220 12, 394 6 C 397 40, 391 82, 395 113 C 262 118, 120 111, 5 115 C 2 80, 9 44, 6 9 Z"/>
-            <path d="M11 5 C 120 10, 282 2, 391 11 C 389 46, 398 86, 390 116 C 248 111, 108 119, 9 110 C 6 74, 3 38, 11 5"/>
-          </svg>
-        </span>
-      </h1>
+  <!-- Floating header: three chip cards on the desk (css/desk.css) -->
+  <header class="top">
+    <a class="brand chip-card" href="#top"><span class="brand-logo" aria-hidden="true">A</span>Athul Nath P</a>
+
+    <nav class="navpill chip-card" aria-label="Main">
+      <!-- Decorative rotating message; js/main.js swaps the text. Screen readers skip it. -->
+      <div class="ticker" aria-hidden="true"><span>Hello, welcome to my desk</span></div>
+      <a href="#work"><span data-shuffle>Work</span></a>
+      <a href="#about"><span data-shuffle>About</span></a>
+      <a href="documents/athul-nath-p-resume.pdf"><span data-shuffle>Resume</span><span class="visually-hidden"> (PDF)</span></a>
+      <a class="talk" href="#contact"><span data-shuffle>Let’s talk</span><b aria-hidden="true"></b></a>
+    </nav>
+
+    <div class="clock chip-card">
+      <span class="clock-face" aria-hidden="true"><svg viewBox="0 0 12 12" fill="#fff"><rect x="2" y="3" width="2" height="2"/><rect x="8" y="3" width="2" height="2"/><rect x="3" y="8" width="6" height="1"/></svg></span>
+      <div><b id="clock-time">Calicut</b><small>Open to L&amp;D roles</small></div>
     </div>
   </header>
 
+  <!-- Side labels: decorative copies of the footer facts -->
+  <div class="side side-l" aria-hidden="true">© 2026 Athul Nath P</div>
+  <div class="side side-r" aria-hidden="true">Calicut · Remote · Worldwide</div>
+
   <main id="main">
-    <!-- Lower part of the hero: spacing + scroll cue; scrolls away first -->
-    <section class="hero-lower" aria-hidden="true">
-      <p class="scroll-cue">scroll <span class="scroll-arrow">&darr;</span></p>
+    <!-- Temporary hero (the desk objects arrive in Stage 3) -->
+    <section class="hero" aria-labelledby="hero-title">
+      <p class="kicker">Instructional designer <span class="est">est. 2019</span></p>
+      <h1 id="hero-title" class="hero-title">
+        <span class="w" style="--d:.05s">Training</span>
+        <span class="w" style="--d:.15s">people</span>
+        <span class="w" style="--d:.25s">actually</span>
+        <em><span class="w" style="--d:.35s">finish.</span><svg aria-hidden="true" focusable="false" viewBox="0 0 200 14" preserveAspectRatio="none"><path d="M3 9 C 40 3, 90 12, 130 6 S 185 5, 197 8"/></svg></em>
+      </h1>
     </section>
 
     <!-- About ("The Human Behind the Work") with the photo in a polaroid frame -->
@@ -157,21 +151,31 @@
         </article>
       </div>
     </section>
+
+    <!-- Contact: a paper card on the desk -->
+    <section id="contact" class="contact container" aria-labelledby="contact-title">
+      <div class="contact-card">
+        <span class="eyebrow">( 03 ) — Contact</span>
+        <h2 id="contact-title" class="display">Let’s <em>talk</em></h2>
+        <p class="contact-lede">Open to instructional design and L&amp;D roles. Based in Calicut, working with teams anywhere.</p>
+        <div class="contact-actions">
+          <a class="btn" href="mailto:athulnair25@gmail.com">Email me</a>
+          <a class="btn btn--secondary" href="https://www.linkedin.com/in/athul-nath-524932183" target="_blank" rel="noopener noreferrer">LinkedIn <span aria-hidden="true">↗</span><span class="visually-hidden"> (opens in a new tab)</span></a>
+          <p class="contact-note">
+            <svg aria-hidden="true" focusable="false" viewBox="0 0 54 30"><path d="M52 22 C 38 28, 18 26, 6 12 M6 12 L 7 22 M6 12 L 15 14"/></svg>
+            replies within a day
+          </p>
+        </div>
+        <p class="contact-mail">athulnair25@gmail.com</p>
+        <p class="contact-resume"><a href="documents/athul-nath-p-resume.pdf" download>Download resume <span class="visually-hidden">(PDF)</span></a></p>
+      </div>
+    </section>
   </main>
 
-  <footer id="contact" class="site-footer">
-    <div class="container">
-      <h2>Contact</h2>
-      <ul class="contact-list">
-        <li>Email: <a href="mailto:athulnair25@gmail.com">athulnair25@gmail.com</a></li>
-        <li>LinkedIn: <a href="https://www.linkedin.com/in/athul-nath-524932183/" target="_blank" rel="noopener noreferrer">linkedin.com/in/athul-nath-524932183<span class="visually-hidden"> (opens in a new tab)</span></a></li>
-      </ul>
-      <p class="footer-facts">Instructional designer &middot; Calicut, Kerala &middot; Open to roles</p>
-      <div class="footer-meta">
-        <p>Fictional scenarios are labelled as such.</p>
-        <p>&copy; 2026 Athul Nath P</p>
-      </div>
-    </div>
+  <footer class="foot container">
+    <p>© 2026 Athul Nath P</p>
+    <p>Fictional scenarios are labelled as such.</p>
+    <p class="foot-top"><a href="#top">Back to top <span aria-hidden="true">↑</span></a></p>
   </footer>
 </body>
 </html>

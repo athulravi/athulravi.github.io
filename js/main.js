@@ -1,89 +1,5 @@
 // Shared script. The site must work fully without this file.
 
-// Hero -> dock morph (Home only).
-// The big h1 scrolls normally. Over the first --dock-range px of scrolling it
-// shrinks, glides to the dock mark at the top-right and cross-fades into it,
-// while the slim dock strip fades in behind the mark. The range ends before
-// the About section reaches the strip, so the moving hero never overlaps text.
-//   - Scroll-driven CSS animations do the work where supported (.dock-sda);
-//     otherwise this script drives the same values (.dock-js).
-//   - Reduced motion: no morph; the strip + mark simply appear once scrolled.
-(function () {
-  var dock = document.querySelector('.dock');
-  var mark = dock && dock.querySelector('.dock-mark');
-  var title = document.querySelector('.masthead .hero-title');
-  var about = document.getElementById('about');
-  if (!dock || !mark || !title || !about) return;
-
-  var root = document.documentElement;
-  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
-  var sda = !!(window.CSS && CSS.supports && CSS.supports('animation-timeline: scroll()'));
-  var range = 1;
-  var ticking = false;
-
-  function clamp01(v) { return Math.min(1, Math.max(0, v)); }
-  function px(name) { return parseFloat(getComputedStyle(root).getPropertyValue(name)) || 0; }
-
-  function measure() {
-    root.classList.add('dock-ready');
-    root.classList.toggle('dock-sda', sda && !reduce.matches);
-    root.classList.toggle('dock-js', !sda && !reduce.matches);
-
-    var y = window.scrollY;
-    var rule = parseFloat(getComputedStyle(document.body).lineHeight) || 32;
-    var dockH = px('--dock-h');
-
-    // Untransformed h1 centre in page coordinates (= viewport coords at scroll 0).
-    // offsetLeft/Top are relative to .masthead-inner and ignore transforms.
-    var inner = title.offsetParent.getBoundingClientRect();
-    var w = title.offsetWidth;
-    var h = title.offsetHeight;
-    var c0x = inner.left + title.offsetLeft + w / 2;
-    var c0y = inner.top + y + title.offsetTop + h / 2;
-
-    // Dock mark centre (the dock is fixed, so this is the same at any scroll).
-    var m = mark.getBoundingClientRect();
-    var ctx = m.left + m.width / 2;
-    var cty = m.top + m.height / 2;
-
-    // Morph ends one rule before the About section would reach the strip.
-    var aboutTop = about.getBoundingClientRect().top + y;
-    range = Math.max(1, Math.round(aboutTop - dockH - rule));
-
-    root.style.setProperty('--dock-range', range + 'px');
-    root.style.setProperty('--dock-tx', (ctx - c0x).toFixed(1) + 'px');
-    root.style.setProperty('--dock-ty', (range + cty - c0y).toFixed(1) + 'px');
-    root.style.setProperty('--dock-s', (mark.offsetWidth / w).toFixed(4));
-    update();
-  }
-
-  function update() {
-    ticking = false;
-    var y = window.scrollY;
-    if (reduce.matches) {
-      root.classList.toggle('is-docked', y > 0);
-      return;
-    }
-    var p = clamp01(y / range);
-    root.classList.toggle('is-docked', p >= 0.7);
-    if (!sda) {
-      root.style.setProperty('--dock-p', p.toFixed(4));
-      root.style.setProperty('--hero-o', (1 - clamp01((p - 0.45) / 0.35)).toFixed(3));
-      root.style.setProperty('--mark-o', clamp01((p - 0.45) / 0.35).toFixed(3));
-      root.style.setProperty('--strip-o', clamp01((p - 0.3) / 0.4).toFixed(3));
-    }
-  }
-
-  window.addEventListener('scroll', function () {
-    if (!ticking) { ticking = true; requestAnimationFrame(update); }
-  }, { passive: true });
-  window.addEventListener('resize', measure);
-  if (reduce.addEventListener) reduce.addEventListener('change', measure);
-
-  measure();
-  if (document.fonts && document.fonts.ready) document.fonts.ready.then(measure);
-})();
-
 // Work panels: allow sticky stacking only when a whole panel fits on screen
 // below the dock strip (tallest panel + --dock-h + 16px <= viewport).
 // Adds .stack-fits to <html>; css/motion.css does the rest (wide screens,
@@ -147,6 +63,133 @@
 
   document.documentElement.classList.add('reveal-ready');
   targets.forEach(function (el) { observer.observe(el); });
+})();
+
+// Text shuffle on the header links. On hover or keyboard focus the letters
+// scramble for about 300ms, then settle left to right on the real word.
+// Screen readers: the real text sits in a visually-hidden span; the scrambling
+// copy is aria-hidden. Skipped entirely under prefers-reduced-motion.
+(function () {
+  var items = document.querySelectorAll('[data-shuffle]');
+  if (!items.length) return;
+
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+  var DURATION = 300;
+  var STEP = 45; // letters re-roll every 45ms (smooth, not a blur)
+  var CHARS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz';
+  var built = [];
+
+  items.forEach(function (el) {
+    var text = el.textContent.trim();
+    var real = document.createElement('span');
+    real.className = 'visually-hidden';
+    real.textContent = text;
+    var vis = document.createElement('span');
+    vis.className = 'shuffle-vis';
+    vis.setAttribute('aria-hidden', 'true');
+    vis.textContent = text;
+    el.textContent = '';
+    el.appendChild(real);
+    el.appendChild(vis);
+    built.push(vis);
+
+    var link = el.closest('a');
+    if (!link) return;
+    var running = false;
+
+    function run() {
+      if (running || reduce.matches) return;
+      running = true;
+      var start = performance.now();
+      var lastStep = -1;
+      (function tick(now) {
+        var t = now - start;
+        var p = Math.min(1, t / DURATION);
+        var step = Math.floor(t / STEP);
+        if (step !== lastStep || p === 1) {
+          lastStep = step;
+          var out = '';
+          for (var i = 0; i < text.length; i++) {
+            var c = text.charAt(i);
+            // letter i settles once progress passes its share of the word
+            out += (c === ' ' || p >= (i + 1) / text.length)
+              ? c
+              : CHARS.charAt(Math.floor(Math.random() * CHARS.length));
+          }
+          vis.textContent = out;
+        }
+        if (p < 1) requestAnimationFrame(tick);
+        else running = false;
+      })(start);
+    }
+
+    link.addEventListener('mouseenter', run);
+    link.addEventListener('focus', function () {
+      if (link.matches(':focus-visible')) run(); // keyboard focus only, not mouse clicks
+    });
+  });
+
+  // Lock each visible copy to its real width so scrambling never shifts the layout
+  function lock() {
+    built.forEach(function (v) { v.style.width = ''; });
+    built.forEach(function (v) { v.style.width = v.getBoundingClientRect().width + 'px'; });
+  }
+  lock();
+  window.addEventListener('resize', lock);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(lock);
+})();
+
+// Header ticker: rotates a short message every few seconds. It is decorative
+// (aria-hidden in the HTML), pauses while the pointer or focus is on the header
+// pill, and does not rotate at all under prefers-reduced-motion.
+(function () {
+  var box = document.querySelector('.ticker');
+  if (!box) return;
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+  var msgs = [
+    'Hello, welcome to my desk',
+    'Currently: open to L&D roles',
+    'Now building: Brightline CRM',
+    'Based in Calicut, India'
+  ];
+  var i = 0;
+  var paused = false;
+  var pill = box.parentNode;
+
+  pill.addEventListener('mouseenter', function () { paused = true; });
+  pill.addEventListener('mouseleave', function () { paused = false; });
+  pill.addEventListener('focusin', function () { paused = true; });
+  pill.addEventListener('focusout', function () { paused = false; });
+
+  function next() {
+    if (paused || reduce.matches || document.hidden) return;
+    var cur = box.querySelector('span');
+    var nx = document.createElement('span');
+    i = (i + 1) % msgs.length;
+    nx.textContent = msgs[i];
+    nx.className = 'in';
+    box.appendChild(nx);
+    nx.getBoundingClientRect(); // commit the start position before animating
+    cur.classList.add('out');
+    nx.className = '';
+    setTimeout(function () { cur.remove(); }, 700);
+  }
+
+  setInterval(next, 3200);
+})();
+
+// Header clock: live time in Calicut (Asia/Kolkata). Updates the text only once
+// a minute-ish and is not a live region, so screen readers are not interrupted.
+(function () {
+  var el = document.getElementById('clock-time');
+  if (!el) return;
+  function tick() {
+    el.textContent = new Date().toLocaleTimeString('en-GB', {
+      hour: '2-digit', minute: '2-digit', timeZone: 'Asia/Kolkata'
+    }) + ' Calicut';
+  }
+  tick();
+  setInterval(tick, 15000);
 })();
 
 // Smooth scroll (Lenis). Runs only when the visitor has NOT asked for reduced

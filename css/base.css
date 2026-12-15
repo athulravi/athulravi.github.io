@@ -73,8 +73,7 @@ body::after {
 /* Content sits above the grid and grain */
 main,
 header,
-footer,
-.dock {
+footer {
   position: relative;
   z-index: 2;
 }
@@ -166,18 +165,36 @@ a:hover {
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  gap: 10px;
   min-height: var(--tap);
-  padding: 0 var(--space-4);
+  padding: 0 20px;
   background: var(--ink);
   color: var(--on-dark);
-  font-weight: 600;
+  font: 500 15px/1 var(--font-body);
   text-decoration: none;
-  border-radius: 999px;
+  border-radius: 12px;
+  box-shadow: 0 10px 24px -12px rgba(16, 26, 51, 0.6);
+  transition: transform 0.3s var(--ease), background 0.25s, box-shadow 0.25s;
 }
 
 .btn:hover {
   background: var(--blue);
   color: var(--on-dark);
+}
+
+.btn--secondary {
+  background: var(--paper);
+  color: var(--ink);
+  box-shadow: 0 0 0 1px var(--hair), 0 6px 16px -10px rgba(16, 26, 51, 0.3);
+}
+
+.btn--secondary:hover {
+  background: var(--paper);
+  color: var(--blue);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .btn:hover { transform: translateY(-2px); }
 }
 
 /* ---------- Header (case study / lab pages): one back link ---------- */
