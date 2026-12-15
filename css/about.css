@@ -1,5 +1,4 @@
-/* About: a desk spread. Big taped polaroid on the left, intro on the right,
-   experience as hairline rows underneath. */
+/* About: a desk spread. Big taped polaroid on the left, intro on the right. */
 
 .about {
   padding-block: var(--space-6);
@@ -66,72 +65,9 @@
   color: var(--ink-2);
 }
 
-/* ---------- Experience: hairline rows ---------- */
-.exp {
-  margin-top: var(--space-6);
-}
-
-.exp-title {
-  margin: 0 0 var(--space-3);
-  font: 600 11.5px/1 var(--font-body);
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  color: var(--ink-2);
-}
-
-.exp-list {
-  margin: 0;
-  padding: 0;
-  list-style: none;
-  border-top: 1px solid var(--hair);
-}
-
-.exp-row {
-  display: grid;
-  gap: 4px 24px;
-  padding: 20px 0;
-  border-bottom: 1px solid var(--hair);
-}
-
-.exp-when {
-  font-size: 14px;
-  font-variant-numeric: tabular-nums;
-  color: var(--ink-2);
-}
-
-.exp-role {
-  display: block;
-  font-size: 1.1875rem;
-  font-weight: 600;
-  line-height: 1.25;
-  letter-spacing: var(--track-sm);
-}
-
-.exp-co {
-  display: block;
-  color: var(--ink-2);
-}
-
-.exp-tag {
-  justify-self: start;
-  align-self: center;
-  padding: 6px 10px;
-  border-radius: 999px;
-  background: var(--paper-2);
-  color: var(--ink-2);
-  font: 500 12px/1 var(--font-body);
-}
-
 @media (min-width: 48rem) {
   .about-spread {
     grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
     gap: var(--space-6);
   }
-
-  .exp-row {
-    grid-template-columns: 11rem minmax(0, 1fr) 9rem;
-    align-items: baseline;
-  }
-
-  .exp-tag { justify-self: end; }
 }
