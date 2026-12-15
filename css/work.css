@@ -407,3 +407,30 @@
 }
 
 .panel-stack:empty { display: none; }
+
+/* ---------- Short windows (under 800px tall): tighter panels so they stack cleanly ---------- */
+@media (min-width: 47.5625rem) and (max-height: 799px) {
+  .panel-body {
+    grid-template-columns: 1.35fr 1fr;
+    gap: 32px;
+    padding: 26px 34px 28px;
+  }
+
+  .num { font-size: 16px; }
+  .label { margin: 10px 0 12px; padding-bottom: 7px; }
+  .panel-text h3 { margin-bottom: 8px; font-size: clamp(1.5rem, 2.6vw, 2.1rem); }
+  .panel-desc { font-size: 15px; line-height: 1.45; }
+
+  .facts { margin: 14px 0; }
+  .facts > div { padding-block: 9px; }
+  .facts dt { margin-bottom: 5px; }
+  .facts dd { font-size: 13px; }
+
+  .feats { margin-bottom: 14px; font-size: 14px; }
+  .feats li { margin: 4px 0; }
+
+  .panel-text .actions { margin: 14px 0 14px; }
+  .actions .btn { min-height: 40px; }
+
+  .shot-frame { width: 88%; justify-self: center; padding: 8px; }
+}

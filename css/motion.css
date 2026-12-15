@@ -56,24 +56,21 @@
   }
 
   /* =======================================================
-     3b. Work: panels 01-04 stack on scroll, just below the floating header.
-     Gated by .stack-fits (js/main.js), a measured test that the tallest panel
-     + --sticky-top (header + 16px) fits the viewport, so a stuck panel can never
-     hide its own link. (A fixed min-height media query used to do this and
-     silently switched stacking off on typical ~650px-tall laptop viewports.)
+     3b. Work: panels 01-04 stack on scroll. Each panel sticks at its own --stick offset
+     (js/main.js: just under the floating header, or higher up if the panel is taller than
+     the window, so its bottom is always reachable). .stack-on is set by the script on
+     wide screens only (not phones). The sideways tab stagger keeps earlier tabs visible.
      ======================================================= */
-  @media (min-width: 48rem) {
-    .stack-fits .panel-stack .panel {
-      position: sticky;
-      top: var(--sticky-top); /* --dock-h + 16px: just below the floating header */
-    }
-
-    /* each later panel slides over the ones before  */
-    .stack-fits .panel-stack .panel:nth-child(1) { z-index: 1; }
-    .stack-fits .panel-stack .panel:nth-child(2) { z-index: 2; }
-    .stack-fits .panel-stack .panel:nth-child(3) { z-index: 3; }
-    .stack-fits .panel-stack .panel:nth-child(4) { z-index: 4; }
+  .stack-on .panel-stack .panel {
+    position: sticky;
+    top: var(--stick, var(--sticky-top));
   }
+
+  /* each later panel slides over the ones before */
+  .stack-on .panel-stack .panel:nth-child(1) { z-index: 1; }
+  .stack-on .panel-stack .panel:nth-child(2) { z-index: 2; }
+  .stack-on .panel-stack .panel:nth-child(3) { z-index: 3; }
+  .stack-on .panel-stack .panel:nth-child(4) { z-index: 4; }
 
   /* =======================================================
      4. Parallax on decoration only (scroll-driven; static elsewhere)

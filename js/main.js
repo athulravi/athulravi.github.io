@@ -1,35 +1,46 @@
 // Shared script. The site must work fully without this file.
 
-// Work panels: allow sticky stacking only when a whole panel fits on screen
-// below the floating header (tallest panel + --dock-h + 16px <= viewport).
-// Adds .stack-fits to <html>; css/motion.css does the rest (wide screens,
-// no-preference only).
+// Work panels: each panel is position: sticky and slides over the one before it, with the
+// earlier tabs peeking out (css/motion.css). This script gives every panel its own sticky
+// offset, so stacking works at any window height:
+//   top = min(header + tab room, window height - panel height - 16px)
+// A panel that fits sticks just under the header. A panel taller than the window scrolls
+// until its bottom is visible, then sticks there while the next one slides over it.
+// Switched off on phones (under 761px wide) and under reduced motion.
 (function () {
   if (!document.querySelector('.panel-stack .panel')) return;
 
   var root = document.documentElement;
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+  var wide = window.matchMedia('(min-width: 47.5625rem)');
+  var GAP = 16;
 
   function px(name) {
     return parseFloat(getComputedStyle(root).getPropertyValue(name)) || 0;
   }
 
-  function check() {
-    var tallest = 0;
-    document.querySelectorAll('.panel-stack .panel:not([hidden])').forEach(function (p) { tallest = Math.max(tallest, p.offsetHeight); });
-    var fits = !reduce.matches &&
-      // --sticky-top is calc(--dock-h + 16px); custom properties come back
-      // unresolved, so add the parts here.
-      tallest + px('--dock-h') + 16 <= window.innerHeight;
-    root.classList.toggle('stack-fits', fits);
+  function layout() {
+    var panels = document.querySelectorAll('.panel-stack .panel');
+    var on = wide.matches && !reduce.matches;
+    root.classList.toggle('stack-on', on);
+
+    var base = px('--dock-h') + GAP; // header + room for the folder tab (the panel box includes its tab)
+    panels.forEach(function (p) {
+      if (!on) { p.style.removeProperty('--stick'); return; }
+      if (p.hidden) return; // measured again when it comes back
+      var top = Math.min(base, window.innerHeight - p.offsetHeight - GAP);
+      p.style.setProperty('--stick', Math.round(top) + 'px');
+    });
   }
 
-  window.addEventListener('resize', check);
-  document.addEventListener('projects:rendered', check);
-  document.addEventListener('projects:filtered', check);
-  if (reduce.addEventListener) reduce.addEventListener('change', check);
-  check();
-  if (document.fonts && document.fonts.ready) document.fonts.ready.then(check);
+  window.addEventListener('resize', layout);
+  window.addEventListener('load', layout);
+  document.addEventListener('projects:rendered', layout);
+  document.addEventListener('projects:filtered', layout);
+  if (reduce.addEventListener) reduce.addEventListener('change', layout);
+  if (wide.addEventListener) wide.addEventListener('change', layout);
+  layout();
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(layout);
 })();
 
 // Reveal on scroll. Elements with [data-reveal] are hidden only after
