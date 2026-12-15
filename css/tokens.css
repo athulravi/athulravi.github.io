@@ -14,6 +14,14 @@
   --sun: #FFE98A;         /* sticky note only */
   --hair: rgba(16, 26, 51, 0.10); /* hairlines */
   --on-dark: #FFFFFF;     /* text on blue or ink */
+  --chip-bg: rgba(255, 253, 248, 0.85); /* floating header chips */
+  --solid: #101A33;       /* dark buttons and pressed chips */
+  --on-solid: #FFFFFF;
+  --chip-dark: #101A33;   /* small dark badges (clock face, tidy button, "est") */
+  --accent-text: #2450F0; /* blue used for TEXT and links (lighter in dark mode) */
+  --accent-text-hover: #1A3BB8;
+  --sw-off: #C9CFDC;      /* switch track when off */
+  --grid-op: 1;
 
   --shadow:
     0 1px 1px rgba(16, 26, 51, 0.04),
@@ -80,5 +88,61 @@
 @media (min-width: 48rem) {
   :root {
     --gutter: 2rem;
+  }
+}
+
+/* ---------- Dark mode ----------
+   js/main.js (and the inline script in <head>) sets <html data-theme="dark|light">.
+   Without JS, the visitor's system setting applies through the media query below.
+   The two blocks hold the same values. */
+html[data-theme="dark"] {
+  color-scheme: dark;
+  --desk: #0B1220;
+  --paper: #141C2E;
+  --paper-2: #1B2640;
+  --ink: #E8ECF5;
+  --ink-2: #A3AECB;
+  --blue-tint: #1C2A4D;
+  --sun: #E6D27E;         /* sticky note: still yellow, slightly muted */
+  --hair: rgba(232, 236, 245, 0.12);
+  --shadow:
+    0 1px 1px rgba(0, 0, 0, 0.3),
+    0 6px 14px -6px rgba(0, 0, 0, 0.5),
+    0 22px 40px -22px rgba(0, 0, 0, 0.6);
+  --chip-bg: rgba(20, 28, 46, 0.85);
+  --solid: #E8ECF5;
+  --on-solid: #0B1220;
+  --chip-dark: #26386B;
+  --accent-text: #7C95FF;
+  --accent-text-hover: #A9BAFF;
+  --sw-off: #3A4666;
+  --grid-op: 0.5;
+  --focus-ring: 3px solid #7C95FF;
+}
+
+@media (prefers-color-scheme: dark) {
+  html:not([data-theme]) {
+    color-scheme: dark;
+    --desk: #0B1220;
+    --paper: #141C2E;
+    --paper-2: #1B2640;
+    --ink: #E8ECF5;
+    --ink-2: #A3AECB;
+    --blue-tint: #1C2A4D;
+    --sun: #E6D27E;
+    --hair: rgba(232, 236, 245, 0.12);
+    --shadow:
+      0 1px 1px rgba(0, 0, 0, 0.3),
+      0 6px 14px -6px rgba(0, 0, 0, 0.5),
+      0 22px 40px -22px rgba(0, 0, 0, 0.6);
+    --chip-bg: rgba(20, 28, 46, 0.85);
+    --solid: #E8ECF5;
+    --on-solid: #0B1220;
+    --chip-dark: #26386B;
+    --accent-text: #7C95FF;
+    --accent-text-hover: #A9BAFF;
+    --sw-off: #3A4666;
+    --grid-op: 0.5;
+    --focus-ring: 3px solid #7C95FF;
   }
 }

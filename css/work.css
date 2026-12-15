@@ -41,8 +41,8 @@
 .fchip:hover { color: var(--ink); }
 
 .fchip[aria-pressed="true"] {
-  background: var(--ink);
-  color: #fff;
+  background: var(--solid);
+  color: var(--on-solid);
   box-shadow: none;
 }
 
@@ -162,7 +162,7 @@
 
 /* Focus outline that shows on each colour */
 .panel :focus-visible { outline-color: #fff; }
-.panel--rise :focus-visible { outline-color: var(--ink); }
+.panel--rise :focus-visible { outline-color: #101A33; }
 
 /* ---------- Text ---------- */
 .panel-text > * { margin: 0; }
@@ -279,10 +279,14 @@
 .panel--audit .btn,
 .panel--erp .btn,
 .panel--story .btn {
-  background: var(--paper);
-  color: var(--ink);
+  background: #FFFDF8;
+  color: #101A33;
   box-shadow: 0 8px 20px -12px rgba(0, 0, 0, 0.5);
 }
+
+/* The yellow panel keeps a dark button in both colour schemes */
+.panel--rise .btn { background: #101A33; color: #fff; }
+.panel--rise .btn:hover { background: #fff; color: #101A33; }
 
 .panel--audit .btn:hover,
 .panel--erp .btn:hover,

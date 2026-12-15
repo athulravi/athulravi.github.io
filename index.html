@@ -11,6 +11,17 @@
   <link rel="icon" href="favicon-32.png" type="image/png" sizes="32x32">
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
   <meta name="theme-color" content="#2450F0">
+  <script>
+    /* Colour scheme before first paint (no flash): saved choice, else the system setting. */
+    (function () {
+      var t = null;
+      try { t = localStorage.getItem('theme'); } catch (e) {}
+      if (t !== 'dark' && t !== 'light') t = window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      document.documentElement.setAttribute('data-theme', t);
+      var m = document.querySelector('meta[name="theme-color"]');
+      if (m) m.setAttribute('content', t === 'dark' ? '#0B1220' : '#2450F0');
+    })();
+  </script>
 
   <!-- Sharing preview (LinkedIn, WhatsApp, etc.). Absolute URLs are required here
        (live site: https://athulravi.github.io/). All other paths on the site are relative. -->
@@ -55,6 +66,7 @@
       <a href="#work"><span data-shuffle>Work</span></a>
       <a href="#about"><span data-shuffle>About</span></a>
       <a href="documents/athul-nath-p-resume.pdf"><span data-shuffle>Resume</span><span class="visually-hidden"> (PDF)</span></a>
+      <button type="button" class="theme-btn" aria-pressed="false" aria-label="Dark mode"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5z" fill="currentColor"/></svg></button>
       <a class="talk" href="#contact"><span data-shuffle>Let’s talk</span><b aria-hidden="true"></b></a>
     </nav>
 
@@ -122,6 +134,7 @@
 
       <div class="desk-ui">
         <button type="button" class="toggle" id="grid-toggle" aria-pressed="true"><span class="sw" aria-hidden="true"></span>grid</button>
+        <button type="button" class="toggle" id="theme-toggle" aria-pressed="false"><span class="sw" aria-hidden="true"></span>dark</button>
         <button type="button" class="toggle dark" id="tidy-toggle">tidy up</button>
       </div>
     </section>

@@ -19,7 +19,7 @@
 
 .chip-card {
   pointer-events: auto;
-  background: rgba(255, 253, 248, 0.85);
+  background: var(--chip-bg);
   -webkit-backdrop-filter: blur(10px);
   backdrop-filter: blur(10px);
   border-radius: 14px;
@@ -80,6 +80,26 @@
   gap: 8px;
 }
 
+/* Moon button: phones only (the desk "dark" switch is hidden there) */
+.theme-btn {
+  display: none;
+  width: 34px;
+  height: 34px;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.theme-btn[aria-pressed="true"] { background: var(--blue-tint); color: var(--accent-text); }
+
+@media (max-width: 47.5rem) {
+  .theme-btn { display: grid; }
+}
+
 .navpill .talk:hover { background: var(--blue-deep); color: #fff; }
 
 .navpill .talk b {
@@ -126,7 +146,7 @@
   width: 32px;
   height: 32px;
   border-radius: 9px;
-  background: var(--ink);
+  background: var(--chip-dark);
   display: grid;
   place-items: center;
 }
@@ -247,7 +267,7 @@
 }
 
 .kicker .est {
-  background: var(--ink);
+  background: var(--chip-dark);
   color: #fff;
   padding: 5px 8px;
   border-radius: 6px;
@@ -287,7 +307,7 @@
 
 .hero-title em path {
   fill: none;
-  stroke: var(--blue);
+  stroke: var(--accent-text);
   stroke-width: 3;
   stroke-linecap: round;
 }
@@ -377,7 +397,7 @@
   right: 0;
   text-align: center;
   font: 400 20px/1 var(--font-hand);
-  color: var(--ink-2);
+  color: #4B5672; /* the polaroid stays white paper in both modes */
 }
 
 .tape {
@@ -409,7 +429,7 @@
   font: 600 10.5px/1 var(--font-body);
   letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: rgba(58, 47, 5, 0.55);
+  color: rgba(58, 47, 5, 0.78);
 }
 
 .o-folders {
@@ -623,17 +643,17 @@
   transition: left 0.3s var(--ease);
 }
 
-.toggle[aria-pressed="false"] .sw { background: #C9CFDC; }
+.toggle[aria-pressed="false"] .sw { background: var(--sw-off); }
 .toggle[aria-pressed="false"] .sw::after { left: 2px; }
 
 .toggle.dark {
   min-height: 40px;
   padding: 10px 16px;
-  background: var(--ink);
+  background: var(--chip-dark);
   color: #fff;
 }
 
-.toggle:hover { color: var(--blue); }
+.toggle:hover { color: var(--accent-text); }
 .toggle.dark:hover { color: #fff; background: var(--blue); }
 
 /* Motion: on load only, and only when allowed. Reduced motion: everything just sits. */
@@ -829,7 +849,7 @@
   color: var(--ink-2);
 }
 
-.contact-resume a:hover { color: var(--blue); }
+.contact-resume a:hover { color: var(--accent-text); }
 
 /* =========================================================
    Slim footer line on the desk
@@ -855,7 +875,7 @@
   color: var(--ink-2);
 }
 
-.foot a:hover { color: var(--blue); }
+.foot a:hover { color: var(--accent-text); }
 
 @media (max-width: 47.5rem) {
   .foot { grid-template-columns: 1fr; text-align: center; gap: 0; }
@@ -871,7 +891,7 @@
   z-index: 100;
   padding: 10px 16px;
   border-radius: 10px;
-  background: var(--ink);
+  background: var(--chip-dark);
   color: #fff;
   font-weight: 600;
   text-decoration: none;
@@ -1043,7 +1063,7 @@
     cursor: pointer;
   }
 
-  .js .marquee-pause:hover { color: var(--blue); }
+  .js .marquee-pause:hover { color: var(--accent-text); }
 
   /* Pause bars; become a play triangle when pressed (= paused) */
   .pp {

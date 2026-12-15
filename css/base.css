@@ -55,6 +55,7 @@ body::before {
   z-index: 0;
   pointer-events: none;
   background: url("../assets/grid.svg") 0 0 / var(--grid-tile) var(--grid-tile);
+  opacity: var(--grid-op);
   transition: opacity 0.5s var(--ease);
 }
 
@@ -116,7 +117,7 @@ h1 em, h2 em, h3 em {
   font-family: var(--font-serif);
   font-style: italic;
   font-weight: 400;
-  color: var(--blue);
+  color: var(--accent-text);
   letter-spacing: var(--track-sm); /* serif: never tighter than -0.02em */
 }
 
@@ -125,12 +126,12 @@ p + p {
 }
 
 a {
-  color: var(--blue);
+  color: var(--accent-text);
   text-underline-offset: 0.2em;
 }
 
 a:hover {
-  color: var(--blue-deep);
+  color: var(--accent-text-hover);
 }
 
 /* ---------- Focus ---------- */
@@ -172,8 +173,8 @@ a:hover {
   gap: 10px;
   min-height: var(--tap);
   padding: 0 20px;
-  background: var(--ink);
-  color: var(--on-dark);
+  background: var(--solid);
+  color: var(--on-solid);
   font: 500 15px/1 var(--font-body);
   text-decoration: none;
   border-radius: 12px;
@@ -194,7 +195,7 @@ a:hover {
 
 .btn--secondary:hover {
   background: var(--paper);
-  color: var(--blue);
+  color: var(--accent-text);
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -219,7 +220,7 @@ a:hover {
 }
 
 .back-link:hover {
-  color: var(--blue);
+  color: var(--accent-text);
   text-decoration: underline;
 }
 
@@ -283,6 +284,16 @@ html.lenis body {
 
 .lenis.lenis-stopped {
   overflow: clip;
+}
+
+/* ---------- Dark/light fade: js/main.js adds .theme-fading for 300ms while switching ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  html.theme-fading,
+  html.theme-fading *,
+  html.theme-fading *::before,
+  html.theme-fading *::after {
+    transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease, fill 0.3s ease, stroke 0.3s ease, box-shadow 0.3s ease !important;
+  }
 }
 
 /* ---------- Print: plain white page ---------- */

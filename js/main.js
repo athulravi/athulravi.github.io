@@ -322,6 +322,47 @@
   }
 })();
 
+// Dark mode: two switches (the "dark" pill on the desk, and a moon button in the header on
+// phones, where the desk buttons are hidden) share one state. <html data-theme> is set before
+// first paint by the inline script in <head>; this wires the buttons, saves the choice in
+// localStorage (private-mode safe) and follows the system setting until the visitor chooses.
+(function () {
+  var root = document.documentElement;
+  var btns = document.querySelectorAll('#theme-toggle, .theme-btn');
+  var meta = document.querySelector('meta[name="theme-color"]');
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+  var system = window.matchMedia('(prefers-color-scheme: dark)');
+  var fadeTimer;
+
+  function saved() {
+    try { var t = localStorage.getItem('theme'); return t === 'dark' || t === 'light' ? t : null; } catch (e) { return null; }
+  }
+
+  function apply(theme, fade) {
+    if (fade && !reduce.matches) {
+      root.classList.add('theme-fading');
+      clearTimeout(fadeTimer);
+      fadeTimer = setTimeout(function () { root.classList.remove('theme-fading'); }, 350);
+    }
+    root.setAttribute('data-theme', theme);
+    if (meta) meta.setAttribute('content', theme === 'dark' ? '#0B1220' : '#2450F0');
+    btns.forEach(function (b) { b.setAttribute('aria-pressed', theme === 'dark' ? 'true' : 'false'); });
+  }
+
+  apply(root.getAttribute('data-theme') === 'dark' ? 'dark' : 'light', false);
+
+  btns.forEach(function (b) {
+    b.addEventListener('click', function () {
+      var next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      apply(next, true);
+      try { localStorage.setItem('theme', next); } catch (e) {}
+    });
+  });
+
+  var onSystem = function (e) { if (!saved()) apply(e.matches ? 'dark' : 'light', true); };
+  if (system.addEventListener) system.addEventListener('change', onSystem);
+})();
+
 // Work filter chips: aria-pressed buttons. Panels that don't match fade out and are then
 // hidden; matching ones are un-hidden and fade in. Under reduced motion it is instant.
 (function () {
