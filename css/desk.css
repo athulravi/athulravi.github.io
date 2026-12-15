@@ -341,7 +341,11 @@
   rotate: var(--r, 0deg);
 }
 
-.desk { --top-min: 134px; } /* no object may start above the bottom of the header */
+.desk {
+  --top-min: 134px; /* no object may start above the bottom of the header */
+  --hint-x: calc(13% + 235px);
+  --hint-y: max(calc(var(--top-min) + 6px), calc(17% + 6px));
+}
 
 .o-polaroid.obj { --x: 13%; --y: max(var(--top-min), 17%); --r: -6deg; }
 .o-folders      { --x: 4.2%; --y: 55%; }
@@ -584,37 +588,33 @@
   font: 600 12px/1 var(--font-body);
 }
 
+/* Hint: top of the desk, in the empty space to the right of the hero polaroid, with a
+   pencil arrow curving down and to the left to point at the polaroid. Each width tier sets
+   --hint-x / --hint-y next to the polaroid it belongs to. */
 .hint {
   position: absolute;
-  left: 56px;
-  bottom: 44px;
+  left: var(--hint-x);
+  top: var(--hint-y);
   z-index: 7;
-  display: flex;
-  align-items: center;
-  gap: 8px;
+  white-space: nowrap;
+  rotate: -2.5deg;
   font: 400 21px/1.1 var(--font-hand);
   color: var(--ink-2);
   pointer-events: none;
+  transition: opacity 0.6s;
 }
 
-/* Aimed arrow (js/main.js draws it from the end of the hint text to the nearest draggable
-   object above it). It lies over the whole desk and never takes clicks. */
+.hint.is-done { opacity: 0; }
+
 .hint-arrow {
   position: absolute;
-  inset: 0;
-  z-index: 7;
-  width: 100%;
-  height: 100%;
+  left: -46px;
+  top: 14px;
   overflow: visible;
-  color: var(--ink-2);
-  pointer-events: none;
-  display: none;
 }
 
-.hint--aimed .hint-fallback,
-.hint--none .hint-fallback { display: none; }
-.hint--aimed ~ .hint-arrow { display: block; }
-.hint-fallback { color: var(--ink-2); align-self: flex-start; margin-top: -14px; }
+.hint.is-crowded { display: none; }
+
 
 /* Grid + tidy buttons (real buttons: keyboard reachable) */
 .desk-ui {
@@ -730,7 +730,7 @@
   .o-sticky.obj   { --x: calc(100% - 250px); --y: 46%; }
   .o-pencil       { --x: 20%; --y: 80%; }
   .o-stamp.obj    { --x: 54%; --y: max(var(--top-min), 14%); }
-  .hint { left: 40px; }
+  .desk { --hint-x: calc(3% + 205px); --hint-y: calc(var(--top-min) + 6px); }
   .desk-ui { right: 40px; }
 }
 
@@ -752,7 +752,7 @@
   .o-sticky.obj { --x: calc(100% - 200px); --y: calc(100% - 290px); width: 176px; height: 168px; padding: 16px 14px; font-size: 24px; }
   .o-sticky.obj small { margin-top: 12px; }
 
-  .hint { left: 24px; bottom: 36px; }
+  .desk { --hint-x: 200px; --hint-y: calc(var(--top-min) + 6px); }
   .desk-ui { right: 24px; bottom: 32px; }
 }
 
