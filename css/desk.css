@@ -355,30 +355,6 @@
   margin-top: var(--space-4);
 }
 
-.contact-note {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  margin-left: 8px;
-  font: 400 1.5rem/1 var(--font-hand);
-  color: var(--ink-2);
-  rotate: -3deg;
-}
-
-.contact-note svg {
-  width: 54px;
-  flex: none;
-  overflow: visible;
-}
-
-.contact-note path {
-  fill: none;
-  stroke: var(--blue);
-  stroke-width: 2;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
-
 .contact-mail {
   margin-top: var(--space-4);
   font-weight: 500;

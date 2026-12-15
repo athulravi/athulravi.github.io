@@ -149,7 +149,6 @@
   var msgs = [
     'Hello, welcome to my desk',
     'Currently: open to L&D roles',
-    'Now building: Brightline CRM',
     'Based in Calicut, India'
   ];
   var i = 0;
