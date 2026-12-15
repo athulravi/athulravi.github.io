@@ -51,8 +51,9 @@
     out.push('              </ul>');
     out.push('            </div>');
     var im = p.image;
-    out.push('            <div class="shot-frame"><div class="shot-clip"><img class="shot' + (im.wide ? ' shot--wide' : '') + '" src="' + esc(im.src) +
-      '" alt="' + esc(im.alt) + '" width="' + im.width + '" height="' + im.height + '" loading="lazy" decoding="async"></div></div>');
+    // WebP first, the JPG listed in the data is the fallback (same name, .webp)
+    out.push('            <div class="shot-frame"><div class="shot-clip"><picture><source type="image/webp" srcset="' + esc(im.src.replace(/\.jpg$/, '.webp')) + '"><img class="shot' + (im.wide ? ' shot--wide' : '') + '" src="' + esc(im.src) +
+      '" alt="' + esc(im.alt) + '" width="' + im.width + '" height="' + im.height + '" loading="lazy" decoding="async"></picture></div></div>');
     out.push('          </div>');
     out.push('        </article>');
     return out.join('\n');

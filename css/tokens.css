@@ -33,13 +33,9 @@
   --font-serif: "Instrument Serif", Georgia, "Times New Roman", serif;
   --font-hand: "Caveat", "Segoe Print", cursive;       /* short handwritten notes only */
   --font-display: "Silkscreen", ui-monospace, "Courier New", monospace; /* pixel bits */
-  --font-mono: ui-monospace, "Cascadia Mono", Consolas, monospace;
 
-  --fs-sm: 0.875rem;
   --fs-base: 1rem;
   --fs-md: 1.25rem;
-  --fs-lg: 1.75rem;
-  --fs-xl: 2.5rem;
   --lh-body: 1.6;
   --lh-tight: 1.1;
 
@@ -49,7 +45,6 @@
   --track-sm: -0.02em;    /* below 32px; also the tightest allowed for serif */
 
   /* Spacing */
-  --space-1: 0.25rem;
   --space-2: 0.5rem;
   --space-3: 1rem;
   --space-4: 1.5rem;
@@ -58,7 +53,6 @@
 
   /* Layout */
   --gutter: 1rem;
-  --radius: 14px;
   --tap: 44px;            /* minimum tap target height */
   --max: 1200px;
 
@@ -70,7 +64,6 @@
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
   --ease-out: var(--ease);
   --dur-reveal: 800ms;
-  --stagger: 80ms;
   --rise: 24px;
 
   /* Desk background */
