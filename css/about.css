@@ -71,3 +71,10 @@
     gap: var(--space-6);
   }
 }
+
+/* Narrow screens: keep the tape on the screen instead of hanging off its edge */
+@media (max-width: 30rem) {
+  .tape--l, .tape--r { width: 64px; }
+  .tape--l { left: -6px; }
+  .tape--r { right: -6px; }
+}

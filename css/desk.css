@@ -1115,3 +1115,6 @@
 
   .marquee-pause[aria-pressed="true"] .pp::after { display: none; }
 }
+
+/* Without JavaScript the drag hint, cursor and the grid/dark/tidy switches do nothing, so they are not shown */
+html:not(.js) :is(.desk-ui, .hint, .cursor, .theme-btn) { display: none !important; }
